@@ -233,6 +233,11 @@
   .allow-note { margin-top: 10px; font-size: .92rem; font-weight: 600; }
   .pricing-title { margin: 30px 0 12px; font-size: 1.25rem; }
   .demo-row { margin: 20px 0 0; }
+  .soon { padding: 0 0 8px; }
+  .soon-box { display: flex; gap: 10px 14px; align-items: baseline; flex-wrap: wrap; background: var(--p-butter); border-radius: 16px; padding: 14px 18px; }
+  .soon-box p { margin: 0; flex: 1 1 320px; }
+  .soon-tag { display: inline-block; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: .72rem; letter-spacing: .04em;
+    text-transform: uppercase; padding: 2px 9px; border-radius: 999px; vertical-align: middle; font-family: inherit; }
   .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .price-card { background: var(--surface); border-radius: var(--radius); padding: 18px; display: grid; gap: 8px; align-content: start;
     box-shadow: 0 8px 24px rgb(var(--shade) / .07); border-top: 6px solid var(--p-mint); }
@@ -510,6 +515,14 @@
 
     <aside class="panel result" id="result" aria-live="polite" aria-label="Odporúčaná veľkosť"></aside>
   </div>
+
+  <!--SOON--><section class="soon" aria-label="Pripravujeme">
+    <div class="wrap"><div class="soon-box">
+      <span class="soon-tag">Pripravujeme</span>
+      <p><strong>Porovnávač ponúk podľa budúcej veľkosti.</strong> Po výpočte vám ukážeme ponuky overených obchodov presne vo veľkosti,
+        ktorú bude vaše dieťa potrebovať v sezóne, zoradené podľa ceny. Spustenie plánujeme na jar 2027.</p>
+    </div></div>
+  </section><!--/SOON-->
 
     <section class="block guide" id="navod">
     <div class="wrap">
