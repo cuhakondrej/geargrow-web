@@ -219,6 +219,9 @@
   /* sections */
   section.block { padding-block: 46px; border-top: 1px solid var(--line); }
   .section-head { display: grid; gap: 8px; margin-bottom: 22px; max-width: 70ch; }
+  .video { margin: 0 0 26px; max-width: 760px; }
+  .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #1d1c2a; box-shadow: 0 10px 30px rgba(45, 43, 61, .14); }
+  .video figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
   .section-head p { color: var(--muted); }
   .cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .method { border-color: transparent; box-shadow: none; }
@@ -634,6 +637,7 @@
           World Health Organization (WHO) and on scientific studies of children's growth. The result is always a range, not a single number,
           because children don't grow perfectly evenly. When a child is between two sizes, we show both.</p>
       </div>
+      
       <div class="cols3">
         <div class="panel method">
           <span class="k">Height</span>
