@@ -2,7 +2,7 @@
 <html lang="en" data-root="../../" data-url-sk="/velkost-detskej-obuvi/" data-url-en="/en/kids-shoe-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0aJGrNu/plyuYjozO/K50iKegKW6O7WfP8LQq1YPI30=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-wVBgnkMui9tdcfCj3+SN3A3GX8bXdA+RTSV1y1MCnJM=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0aJGrNu/plyuYjozO/K50iKegKW6O7WfP8LQq1YPI30=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-cSBJJz2t1jn6KlSBtGc7YdXp24+LrbCRmVZkhDVH5M8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Kids&#x27; Shoe Size by Foot Length – EU Size Chart | GearGrow">
@@ -133,7 +133,7 @@
   /* The mascot always has a slot of his own next to the text, never on top of it. */
   .hero { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
   .hero > * { grid-column: 1; }
-  .hero > .hero-rastik { grid-column: 2; grid-row: 1 / span 4; width: 150px; align-self: center; }
+  .hero > .hero-rastik { grid-column: 2; grid-row: 1 / span 5; width: 150px; align-self: center; }
   .hero-rastik svg, .rastik-mini svg { display: block; width: 100%; height: auto; }
   .rastik-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .rastik-row > :first-child { flex: 1 1 auto; min-width: 0; }
@@ -299,10 +299,39 @@
     background: var(--accent-soft); color: var(--ink); font-weight: 700; text-decoration: none; }
   .guide-link:hover { filter: brightness(1.03); }
   .guide-link span { color: var(--accent); white-space: nowrap; }
+  /* Partner-shop offers under a shoe result (Slovak pages only). */
+  .shop-offers { margin: 14px 0; padding-top: 14px; border-top: 1px solid var(--line); }
+  .shop-offers h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .shop-offers .offers-sub { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+  .offer { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px; margin: 0 0 8px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+  .offer:hover { border-color: var(--accent); }
+  .offer img { width: 64px; height: 64px; object-fit: contain; border-radius: 8px; background: #fff; }
+  .offer .o-name { font-weight: 700; font-size: .9rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .offer .o-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 3px; font-size: .78rem; color: var(--muted); }
+  .offer .o-fit { color: var(--accent); font-weight: 700; }
+  .offer .o-price { font-weight: 800; white-space: nowrap; text-align: right; }
+  .offer .o-price small { display: block; font-weight: 600; color: var(--accent); }
+  .shop-offers .offers-more { width: 100%; margin: 2px 0 8px; }
+  .shop-offers .offers-note { margin: 6px 0 0; font-size: .76rem; color: var(--muted); }
   .back { justify-self: start; }
   .hero-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .92rem; color: var(--muted); }
   .hero-guides a { text-decoration: none; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 5px 12px; }
   .hero-guides a:hover { filter: brightness(1.04); }
+  .hero-video { margin: 2px 0 4px; }
+  .video-btn { padding: 8px 18px 8px 8px; justify-content: flex-start; text-align: left; }
+  .video-btn .play { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-ink); position: relative; flex: none; }
+  .video-btn .play::after { content: ""; position: absolute; left: 13px; top: 10px; border-style: solid; border-width: 7px 0 7px 11px;
+    border-color: transparent transparent transparent var(--accent); }
+  .video-btn small { font-weight: 600; opacity: .8; white-space: nowrap; }
+  .video-btn small::before { content: "· "; }
+  dialog#video-dlg { border: 0; padding: 0; border-radius: 16px; background: #000; width: min(960px, calc(100vw - 24px)); overflow: visible;
+    box-shadow: 0 30px 80px rgb(var(--shade) / .4); }
+  dialog#video-dlg::backdrop { background: rgb(20 19 30 / .72); }
+  dialog#video-dlg video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; }
+  dialog#video-dlg .video-close { position: absolute; top: -14px; right: -14px; width: 40px; height: 40px; border-radius: 50%; border: 0;
+    background: var(--surface); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgb(0 0 0 / .3); }
+  @media (max-width: 520px) { dialog#video-dlg .video-close { top: -46px; right: 0; } }
   .back-row { margin-top: 26px; }
 
   /* guide pages (skis, ski boots, skates) */
@@ -362,8 +391,12 @@
     .hero { padding-block: 24px 14px; }
     .hero { column-gap: 12px; }
     .hero > .hero-rastik { grid-row: 1 / span 2; width: 70px; align-self: start; }
-    .hero > .lead, .hero > .hero-guides { grid-column: 1 / -1; }
+    .hero > .lead, .hero > .hero-guides, .hero > .hero-video { grid-column: 1 / -1; }
     .rastik-mini { width: 46px; }
+  }
+  @media (max-width: 350px) {
+    /* the smallest phones: the four menu links still fit on one line */
+    header nav a { padding: 4px 3px; font-size: .76rem; }
   }
 </style>
 </head>
@@ -1807,6 +1840,7 @@
   // The mascot (decorative): happy next to a result, pointing to the form when a value needs fixing.
   var RASTIK_HAPPY = document.getElementById("rastik-tesi-sa").innerHTML;
   var RASTIK_POINTS = document.getElementById("rastik-ukazuje").innerHTML;
+  var lastSig = "";
   function render() {
     $("month-field").hidden = targetSel.value !== "custom";
     var sexEl = form.querySelector('input[name="sex"]:checked');
@@ -1844,6 +1878,11 @@
     if (Number.isNaN(child.waist)) child.waist = -1;
     var spec = targetSel.value === "custom" ? $("month").value : targetSel.value;
     var item = G.findItem(itemSel.value, LANG);
+    // Leaving a field fires "change" after "input" with the same values: drawing the same result again would
+    // swallow a click inside it (such as the button for more offers).
+    var sig = JSON.stringify([child, itemSel.value, spec, pendingSample()]);
+    if (sig === lastSig && result.firstChild) return;
+    lastSig = sig;
     try {
       if (targetSel.value === "custom" && !spec) throw new G.SizingError("Choose the month you need it by.", "month");
       var r = G.recommend(child, itemSel.value, spec, { lang: LANG });
@@ -1899,6 +1938,7 @@
         result.insertBefore(warn, result.firstChild);
       }
       renderFeedback(child, itemSel.value, r);
+      renderOffers(itemSel.value, r, pend.length > 0);
     } catch (e) {
       if (!(e instanceof G.SizingError)) throw e;
       setInvalid(e.field);
@@ -1910,6 +1950,35 @@
       if (fix) fix.addEventListener("click", function () { var el = $(e.field === "target" ? "month" : e.field); el.focus(); el.scrollIntoView({ block: "center" }); });
     }
   }
+
+  // The calculator video sits low on the home page: the button in the hero plays it in a dialog right away.
+  var videoOpen = $("video-open");
+  if (videoOpen) videoOpen.addEventListener("click", function () {
+    var src = document.querySelector("#ako-to-funguje figure.video video");
+    if (!src) return;
+    var dlgV = $("video-dlg");
+    if (!dlgV) {
+      dlgV = document.createElement("dialog");
+      dlgV.id = "video-dlg";
+      dlgV.setAttribute("aria-label", src.getAttribute("aria-label") || "");
+      var v = document.createElement("video");
+      v.controls = true; v.playsInline = true; v.preload = "auto"; v.poster = src.poster;
+      v.innerHTML = src.innerHTML;
+      var x = document.createElement("button");
+      x.type = "button"; x.className = "video-close"; x.textContent = "×";
+      x.setAttribute("aria-label", videoOpen.getAttribute("data-close"));
+      x.addEventListener("click", function () { dlgV.close(); });
+      dlgV.addEventListener("close", function () { v.pause(); });
+      dlgV.addEventListener("click", function (ev) { if (ev.target === dlgV) dlgV.close(); });  // click on the backdrop
+      dlgV.appendChild(x); dlgV.appendChild(v);
+      document.body.appendChild(dlgV);
+    }
+    dlgV.showModal();
+    var p = dlgV.querySelector("video").play();
+    if (p && p.catch) p.catch(function () { /* autoplay refused: the controls are there */ });
+  });
+
+  function renderOffers() {}
 
   // The example birth date is easy to overlook: keep reminding until it is changed.
   // Example values are easy to overlook (a parent may change only the birth date): remind until each is replaced.
