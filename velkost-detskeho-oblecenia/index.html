@@ -2,7 +2,7 @@
 <html lang="sk" data-root="../" data-url-sk="/velkost-detskeho-oblecenia/" data-url-en="/en/kids-clothing-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0aJGrNu/plyuYjozO/K50iKegKW6O7WfP8LQq1YPI30=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-ZWyk2eCig29WgPTUOVov9OvNacGdRio3wtXkJOzveI8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0aJGrNu/plyuYjozO/K50iKegKW6O7WfP8LQq1YPI30=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-qe4L8GHgfk5AqtLqmvEY5794yRw0DtgCXX7pBZNkjBQ=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Tabuľka veľkostí detského oblečenia podľa výšky a veku | GearGrow">
@@ -130,14 +130,16 @@
   /* hero */
   .hero { padding-block: 34px 18px; display: grid; gap: 14px; }
   .hero p.lead { color: var(--muted); font-size: 1.06rem; max-width: 62ch; }
-  .hero { position: relative; }
-  .hero-rastik { position: absolute; right: 0; top: 18px; width: 150px; pointer-events: none; }
+  /* The mascot always has a slot of his own next to the text, never on top of it. */
+  .hero { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  .hero > * { grid-column: 1; }
+  .hero > .hero-rastik { grid-column: 2; grid-row: 1 / span 4; width: 150px; align-self: center; }
   .hero-rastik svg, .rastik-mini svg { display: block; width: 100%; height: auto; }
-  .hero > :not(.hero-rastik) { margin-right: 170px; }
-  .rastik-mini { position: absolute; right: 12px; top: 10px; width: 58px; pointer-events: none; }
-  .rastik-mini.points { transform: scaleX(-1); }
-  .result > .label, .result > .m-lead { padding-right: 62px; }
-  .result > .error { margin-right: 64px; }
+  .rastik-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .rastik-row > :first-child { flex: 1 1 auto; min-width: 0; }
+  .rastik-mini { flex: none; width: 58px; }
+  .rastik-mini.points svg { transform: scaleX(-1); }
+  .result-warn .rastik-mini { width: 48px; }
 
   /* calculator */
   .calc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px; align-items: start; padding-bottom: 46px; }
@@ -355,9 +357,10 @@
     .grid2 { grid-template-columns: minmax(0, 1fr); }
     .panel { padding: 16px; }
     .hero { padding-block: 24px 14px; }
-    .hero-rastik { width: 76px; top: 14px; }
-    .hero > :not(.hero-rastik) { margin-right: 0; }
-    .hero > .eyebrow, .hero > h1 { margin-right: 86px; }
+    .hero { column-gap: 12px; }
+    .hero > .hero-rastik { grid-row: 1 / span 2; width: 70px; align-self: start; }
+    .hero > .lead, .hero > .hero-guides { grid-column: 1 / -1; }
+    .rastik-mini { width: 46px; }
   }
 </style>
 </head>
@@ -1868,16 +1871,24 @@
         html += '<a class="guide-link" href="' + localHref("https://geargrow.sk/" + guide[0] + "/") + '">' + esc(guide[1]) + "<span>Otvoriť →</span></a>";
       }
       html += '<p class="disclaimer">Odporúčanie, nie záruka: každé dieťa rastie inak. Pred kúpou porovnajte veľkosť s tabuľkou výrobcu.</p>';
-      result.innerHTML = html + '<div class="rastik-mini">' + RASTIK_HAPPY + "</div>";
       var pend = pendingSample();
+      if (!pend.length) html = html.replace(/<div class="size">(.*?)<\/div>/, '<div class="rastik-row"><div class="size">$1</div><div class="rastik-mini">' + RASTIK_HAPPY + "</div></div>");
+      result.innerHTML = html;
       if (pend.length) {
-        var warn = document.createElement("p");
-        warn.className = "result-warn";
-        warn.textContent = "Pozor: " + pend.map(function (k) { return NAMES[k]; }).join(", ") +
+        var warn = document.createElement("div");
+        warn.className = "result-warn rastik-row";
+        var warnText = document.createElement("p");
+        warnText.style.margin = "0";
+        warnText.textContent = "Pozor: " + pend.map(function (k) { return NAMES[k]; }).join(", ") +
           (pend.length > 1 ? " sú stále ukážkové" : (pend[0] === "birth" ? " je stále ukážkový" : " je stále ukážková")) +
           ", výsledok preto nepatrí vášmu dieťaťu.";
-        warn.appendChild(document.createElement("br"));
-        warn.appendChild(confirmSampleButton());
+        warnText.appendChild(document.createElement("br"));
+        warnText.appendChild(confirmSampleButton());
+        warn.appendChild(warnText);
+        var pointer = document.createElement("div");
+        pointer.className = "rastik-mini points";
+        pointer.innerHTML = RASTIK_POINTS;
+        warn.appendChild(pointer);
         result.insertBefore(warn, result.firstChild);
       }
       renderFeedback(child, itemSel.value, r);
@@ -1885,10 +1896,9 @@
       if (!(e instanceof G.SizingError)) throw e;
       setInvalid(e.field);
       var label = item ? item.name : "Odporúčaná veľkosť";
-      result.innerHTML = '<div class="label">' + esc(label) + '</div><div class="error">' + esc(e.message) + "</div>" +
+      result.innerHTML = '<div class="label">' + esc(label) + '</div><div class="rastik-row"><div class="error">' + esc(e.message) + '</div><div class="rastik-mini points">' + RASTIK_POINTS + "</div></div>" +
         (e.field && $(e.field === "target" ? "month" : e.field) ? '<button type="button" class="btn ghost" id="fix">Upraviť údaj</button>' : "") +
-        '<p class="disclaimer">Veľkosti sú len odporúčané a vychádzajú z vedeckých štúdií. Nemusia presne zodpovedať tomu, ako bude rásť vaše dieťa.</p>' +
-        '<div class="rastik-mini points">' + RASTIK_POINTS + "</div>";
+        '<p class="disclaimer">Veľkosti sú len odporúčané a vychádzajú z vedeckých štúdií. Nemusia presne zodpovedať tomu, ako bude rásť vaše dieťa.</p>';
       var fix = $("fix");
       if (fix) fix.addEventListener("click", function () { var el = $(e.field === "target" ? "month" : e.field); el.focus(); el.scrollIntoView({ block: "center" }); });
     }
