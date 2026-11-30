@@ -2,7 +2,7 @@
 <html lang="en" data-root="../../" data-url-sk="/velkost-detskych-lyzi/" data-url-en="/en/kids-ski-length/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0aJGrNu/plyuYjozO/K50iKegKW6O7WfP8LQq1YPI30=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-PhHFrplkfCxGE6sxz9oqQ0tb+fw55ke8DpSbDtZn7ms=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0aJGrNu/plyuYjozO/K50iKegKW6O7WfP8LQq1YPI30=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-u9Q3zoloz3uWLevu3jzFZUjxPwsO6onN3I7FuxkK7+c=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="How Long Should Kids&#x27; Skis Be? Ski Length Calculator and Chart | GearGrow">
@@ -130,6 +130,14 @@
   /* hero */
   .hero { padding-block: 34px 18px; display: grid; gap: 14px; }
   .hero p.lead { color: var(--muted); font-size: 1.06rem; max-width: 62ch; }
+  .hero { position: relative; }
+  .hero-rastik { position: absolute; right: 0; top: 18px; width: 150px; pointer-events: none; }
+  .hero-rastik svg, .rastik-mini svg { display: block; width: 100%; height: auto; }
+  .hero > :not(.hero-rastik) { margin-right: 170px; }
+  .rastik-mini { position: absolute; right: 12px; top: 10px; width: 58px; pointer-events: none; }
+  .rastik-mini.points { transform: scaleX(-1); }
+  .result > .label, .result > .m-lead { padding-right: 62px; }
+  .result > .error { margin-right: 64px; }
 
   /* calculator */
   .calc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px; align-items: start; padding-bottom: 46px; }
@@ -330,7 +338,7 @@
 
   @media (max-width: 860px) {
     .calc { grid-template-columns: minmax(0, 1fr); }
-    .result { position: static; }
+    .result { position: relative; }
     .cols3 { grid-template-columns: minmax(0, 1fr); }
     .offers { grid-template-columns: minmax(0, 1fr); }
     .pricing { grid-template-columns: minmax(0, 1fr); }
@@ -347,6 +355,9 @@
     .grid2 { grid-template-columns: minmax(0, 1fr); }
     .panel { padding: 16px; }
     .hero { padding-block: 24px 14px; }
+    .hero-rastik { width: 76px; top: 14px; }
+    .hero > :not(.hero-rastik) { margin-right: 0; }
+    .hero > .eyebrow, .hero > h1 { margin-right: 86px; }
   }
 </style>
 </head>
@@ -681,6 +692,7 @@
   </div>
 </main>
 
+<template id="rastik-tesi-sa"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false"><ellipse cx="100" cy="286" rx="52" ry="8" fill="#000" opacity=".08"/><path d="M86 232 L76 268 M114 232 L124 268" stroke="#5a4410" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="68" cy="272" rx="15" ry="7.5" fill="#2b7a63"/><ellipse cx="65" cy="269" rx="6" ry="2.5" fill="#fff" opacity=".35"/><ellipse cx="132" cy="272" rx="15" ry="7.5" fill="#2b7a63"/><ellipse cx="129" cy="269" rx="6" ry="2.5" fill="#fff" opacity=".35"/><path d="M62 146 Q44 120 40 92" stroke="#5a4410" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="39" cy="87" r="7.5" fill="#ffd97a" stroke="#5a4410" stroke-width="3"/><path d="M138 146 Q156 120 160 92" stroke="#5a4410" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="161" cy="87" r="7.5" fill="#ffd97a" stroke="#5a4410" stroke-width="3"/><rect x="62" y="40" width="76" height="196" rx="14" fill="#ffd97a" stroke="#5a4410" stroke-width="3"/><path d="M124 43 h4 a8 8 0 0 1 8 8 v174 a8 8 0 0 1 -8 8 h-4z" fill="#e8b84a" opacity=".55"/><g stroke="#5a4410" stroke-width="2"><line x1="62" y1="62" x2="80" y2="62"/><line x1="62" y1="72" x2="72" y2="72"/><line x1="62" y1="82" x2="72" y2="82"/><line x1="62" y1="92" x2="72" y2="92"/><line x1="62" y1="102" x2="72" y2="102"/><line x1="62" y1="112" x2="80" y2="112"/><line x1="62" y1="122" x2="72" y2="122"/><line x1="62" y1="132" x2="72" y2="132"/><line x1="62" y1="142" x2="72" y2="142"/><line x1="62" y1="152" x2="72" y2="152"/><line x1="62" y1="162" x2="80" y2="162"/><line x1="62" y1="172" x2="72" y2="172"/><line x1="62" y1="182" x2="72" y2="182"/><line x1="62" y1="192" x2="72" y2="192"/><line x1="62" y1="202" x2="72" y2="202"/><line x1="62" y1="212" x2="80" y2="212"/><line x1="62" y1="222" x2="72" y2="222"/><line x1="62" y1="232" x2="72" y2="232"/></g><circle cx="89" cy="90" r="11" fill="#fff" stroke="#5a4410" stroke-width="2"/><circle cx="115" cy="90" r="11" fill="#fff" stroke="#5a4410" stroke-width="2"/><circle cx="91" cy="92" r="5" fill="#2d2b3d"/><circle cx="117" cy="92" r="5" fill="#2d2b3d"/><circle cx="93" cy="90" r="1.8" fill="#fff"/><circle cx="119" cy="90" r="1.8" fill="#fff"/><path d="M82 72 q7 -5 14 -1 M108 71 q7 -4 14 1" stroke="#5a4410" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="81" cy="108" rx="6" ry="4" fill="#ff9fb0" opacity=".7"/><ellipse cx="124" cy="108" rx="6" ry="4" fill="#ff9fb0" opacity=".7"/><path d="M90 108 Q102 128 114 108 Z" fill="#c2412b" stroke="#5a4410" stroke-width="2.5" stroke-linejoin="round"/><path d="M96 117 Q102 122 108 117" fill="#ff9fb0"/></svg></template><template id="rastik-ukazuje"><svg viewBox="0 0 200 300" aria-hidden="true" focusable="false"><ellipse cx="100" cy="286" rx="52" ry="8" fill="#000" opacity=".08"/><path d="M86 232 L80 270 M114 232 L120 270" stroke="#5a4410" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="73" cy="274" rx="15" ry="7.5" fill="#2b7a63"/><ellipse cx="70" cy="271" rx="6" ry="2.5" fill="#fff" opacity=".35"/><ellipse cx="127" cy="274" rx="15" ry="7.5" fill="#2b7a63"/><ellipse cx="124" cy="271" rx="6" ry="2.5" fill="#fff" opacity=".35"/><path d="M62 152 Q50 172 50 196" stroke="#5a4410" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="50" cy="200" r="7.5" fill="#ffd97a" stroke="#5a4410" stroke-width="3"/><rect x="62" y="40" width="76" height="196" rx="14" fill="#ffd97a" stroke="#5a4410" stroke-width="3"/><path d="M124 43 h4 a8 8 0 0 1 8 8 v174 a8 8 0 0 1 -8 8 h-4z" fill="#e8b84a" opacity=".55"/><g stroke="#5a4410" stroke-width="2"><line x1="62" y1="62" x2="80" y2="62"/><line x1="62" y1="72" x2="72" y2="72"/><line x1="62" y1="82" x2="72" y2="82"/><line x1="62" y1="92" x2="72" y2="92"/><line x1="62" y1="102" x2="72" y2="102"/><line x1="62" y1="112" x2="80" y2="112"/><line x1="62" y1="122" x2="72" y2="122"/><line x1="62" y1="132" x2="72" y2="132"/><line x1="62" y1="142" x2="72" y2="142"/><line x1="62" y1="152" x2="72" y2="152"/><line x1="62" y1="162" x2="80" y2="162"/><line x1="62" y1="172" x2="72" y2="172"/><line x1="62" y1="182" x2="72" y2="182"/><line x1="62" y1="192" x2="72" y2="192"/><line x1="62" y1="202" x2="72" y2="202"/><line x1="62" y1="212" x2="80" y2="212"/><line x1="62" y1="222" x2="72" y2="222"/><line x1="62" y1="232" x2="72" y2="232"/></g><circle cx="89" cy="90" r="11" fill="#fff" stroke="#5a4410" stroke-width="2"/><circle cx="115" cy="90" r="11" fill="#fff" stroke="#5a4410" stroke-width="2"/><circle cx="93" cy="91" r="5" fill="#2d2b3d"/><circle cx="119" cy="91" r="5" fill="#2d2b3d"/><circle cx="95" cy="89" r="1.8" fill="#fff"/><circle cx="121" cy="89" r="1.8" fill="#fff"/><path d="M82 72 q7 -5 14 -1 M108 71 q7 -4 14 1" stroke="#5a4410" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="81" cy="108" rx="6" ry="4" fill="#ff9fb0" opacity=".7"/><ellipse cx="124" cy="108" rx="6" ry="4" fill="#ff9fb0" opacity=".7"/><path d="M91 110 Q102 122 113 110" stroke="#5a4410" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M138 140 Q160 132 182 128" stroke="#5a4410" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="186" cy="127" r="7.5" fill="#ffd97a" stroke="#5a4410" stroke-width="3"/></svg></template>
 <script>
 /* GearGrow sizing engine (browser port of predictor.py). Everything runs on the
    visitor's device; nothing is stored or sent anywhere.
@@ -1761,6 +1773,9 @@
     if (field === "foot") $("foot-field").classList.add("needs");
   }
 
+  // The mascot (decorative): happy next to a result, pointing to the form when a value needs fixing.
+  var RASTIK_HAPPY = document.getElementById("rastik-tesi-sa").innerHTML;
+  var RASTIK_POINTS = document.getElementById("rastik-ukazuje").innerHTML;
   function render() {
     $("month-field").hidden = targetSel.value !== "custom";
     var sexEl = form.querySelector('input[name="sex"]:checked');
@@ -1832,7 +1847,7 @@
         html += '<a class="guide-link" href="' + localHref("https://geargrow.sk/" + guide[0] + "/") + '">' + esc(guide[1]) + "<span>Open →</span></a>";
       }
       html += '<p class="disclaimer">A recommendation, not a guarantee: every child grows differently. Compare the size with the brand\'s size chart before you buy.</p>';
-      result.innerHTML = html;
+      result.innerHTML = html + '<div class="rastik-mini">' + RASTIK_HAPPY + "</div>";
       var pend = pendingSample();
       if (pend.length) {
         var warn = document.createElement("p");
@@ -1851,7 +1866,8 @@
       var label = item ? item.name : "Recommended size";
       result.innerHTML = '<div class="label">' + esc(label) + '</div><div class="error">' + esc(e.message) + "</div>" +
         (e.field && $(e.field === "target" ? "month" : e.field) ? '<button type="button" class="btn ghost" id="fix">Fix this field</button>' : "") +
-        '<p class="disclaimer">Sizes are recommendations based on scientific studies. They may not match exactly how your child will grow.</p>';
+        '<p class="disclaimer">Sizes are recommendations based on scientific studies. They may not match exactly how your child will grow.</p>' +
+        '<div class="rastik-mini points">' + RASTIK_POINTS + "</div>";
       var fix = $("fix");
       if (fix) fix.addEventListener("click", function () { var el = $(e.field === "target" ? "month" : e.field); el.focus(); el.scrollIntoView({ block: "center" }); });
     }
