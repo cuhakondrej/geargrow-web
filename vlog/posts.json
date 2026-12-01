@@ -4,17 +4,17 @@
     "date": "2026-12-03",
     "format": "Karusel",
     "title": "Bicykel pod stromček: akú veľkosť kúpiť",
-    "description": "Bicykel dostane na Vianoce, jazdiť bude v apríli. Veľkosť vyberajte podľa výšky, ktorú bude mať dieťa na jar.",
+    "description": "Bicykel dostane na Vianoce, jazdiť bude v apríli. Veľkosť vyberajte podľa výšky, ktorú bude mať vaše dieťa na jar.",
     "body": [
-      "Bicykel pod stromček? Veľkosť bicykla pre dieťa vyberajte podľa výšky, ktorú bude mať na jar, keď naozaj začne jazdiť.",
-      "V tabuľke nájdete veľkosť kolesa podľa výšky dieťaťa. Vek je len orientačný, rozhoduje výška. Ak je dieťa na hranici dvoch veľkostí, rozhodne výška v apríli. Tú vypočíta bezplatná kalkulačka GearGrow z dátumu narodenia a dnešnej výšky."
+      "Bicykel pod stromček? Veľkosť bicykla pre vaše dieťa vyberajte podľa výšky, ktorú bude mať na jar, keď naozaj začne jazdiť.",
+      "V tabuľke nájdete veľkosť kolesa podľa výšky vášho dieťaťa. Vek je len orientačný, rozhoduje výška. Ak je vaše dieťa na hranici dvoch veľkostí, rozhodne výška v apríli. Tú vypočíta bezplatná kalkulačka GearGrow z dátumu narodenia a dnešnej výšky."
     ],
     "images": [
       {"file": "01.png", "alt": "Bicykel pod stromček: dostane ho na Vianoce, jazdiť bude v apríli. Kupujete veľkosť na dnes, alebo na jar?"},
-      {"file": "02.png", "alt": "Do jari ešte podrastie. Bicykel vyberajte podľa výšky, ktorú bude mať dieťa na jar a v lete. Rozhoduje výška, nie vek."},
+      {"file": "02.png", "alt": "Do jari ešte podrastie. Bicykel vyberajte podľa výšky, ktorú bude mať vaše dieťa na jar a v lete. Rozhoduje výška, nie vek."},
       {"file": "03.png", "alt": "Veľkosť bicykla podľa výšky: 12 palcov 85 až 98 cm, 14 palcov 95 až 106 cm, 16 palcov 100 až 116 cm, 20 palcov 114 až 132 cm, 24 palcov 128 až 148 cm, 26 palcov 142 až 165 cm."},
       {"file": "04.png", "alt": "Ako zmerať výšku: bez topánok, nohy spolu, päty a chrbát pri stene. Knihu položte na hlavu rovno ku stene. Zmerajte od zeme po spodnú hranu knihy."},
-      {"file": "05.png", "alt": "Na hranici dvoch veľkostí: pri výške 114 až 116 cm sedí 16 aj 20 palcov. Rozhodne výška v apríli, ktorú vypočíta kalkulačka na geargrow.sk."},
+      {"file": "05.png", "alt": "Na hranici dvoch veľkostí: pri výške 114 až 116 cm sedí 16 aj 20 palcov. Rozhodne výška v apríli, ktorú pre vaše dieťa vypočíta kalkulačka na geargrow.sk."},
       {"file": "06.png", "alt": "Uložte si tabuľku na nákup. Kupujete bicykel na Vianoce, alebo až na jar?"}
     ],
     "video": null,
