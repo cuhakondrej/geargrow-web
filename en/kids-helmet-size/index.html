@@ -2,7 +2,7 @@
 <html lang="en" data-root="../../" data-url-sk="/velkost-detskej-prilby/" data-url-en="/en/kids-helmet-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0aJGrNu/plyuYjozO/K50iKegKW6O7WfP8LQq1YPI30=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-N9qL2dbbm1SuqwmQcPwF0489AGcL1R+aJvX54EQFifo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-ahIZB8RgyG6cPR/9D28H6oxvtlXwh/lCm/O301py6NY=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Kids&#x27; Helmet Size by Head Circumference – Chart and Guide | GearGrow">
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://geargrow.sk/en/kids-helmet-size/">
 <link rel="alternate" hreflang="sk" href="https://geargrow.sk/velkost-detskej-prilby/">
 <link rel="alternate" hreflang="en" href="https://geargrow.sk/en/kids-helmet-size/">
-<link rel="alternate" hreflang="x-default" href="https://geargrow.sk/en/kids-helmet-size/">
+<link rel="alternate" hreflang="x-default" href="https://geargrow.sk/velkost-detskej-prilby/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -27,17 +27,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="What size helmet for your child? How to measure head circumference, the average by age and how a bike or ski helmet should fit. With a calculator for the season.">
 <script>
-/* First visit: open the language of the browser (Slovak or Czech -> Slovak, anything else -> English).
-   A language picked with the flags is remembered and always wins. Search engine robots are not redirected. */
+/* A language picked with the flags (or in the offer bar) is remembered and wins. There is no automatic
+   redirect by browser language: search engines and people opening a shared link must get the page they asked
+   for. Visitors whose browser speaks the other language see a small offer to switch (#lang-offer) instead. */
 (function () {
   var html = document.documentElement, cur = html.lang || "sk";
-  if (location.protocol === "file:" || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
+  if (location.protocol === "file:") return;
   var choice = null;
   try { choice = localStorage.getItem("gg-lang"); } catch (e) { /* storage blocked */ }
-  var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-  var want = choice === "sk" || choice === "en" ? choice : (/^(sk|cs)\b/i.test(first) ? "sk" : "en");
-  var url = html.getAttribute("data-url-" + want);
-  if (want !== cur && url) location.replace(url + location.hash);
+  var url = (choice === "sk" || choice === "en") && choice !== cur && html.getAttribute("data-url-" + choice);
+  if (url) location.replace(url + location.hash);
 })();
 </script>
 <style>
@@ -318,6 +317,11 @@
   .hero-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .92rem; color: var(--muted); }
   .hero-guides a { text-decoration: none; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 5px 12px; }
   .hero-guides a:hover { filter: brightness(1.04); }
+  .lang-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding: 8px 44px 8px 16px;
+    position: relative; background: var(--accent-soft); color: var(--ink); font-size: .9rem; text-align: center; }
+  .lang-offer a { font-weight: 700; color: var(--accent); }
+  .lang-offer button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0;
+    border-radius: 50%; background: transparent; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
   .hero-video { margin: 2px 0 4px; }
   .video-btn { padding: 8px 18px 8px 8px; justify-content: flex-start; text-align: left; }
   .video-btn .play { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-ink); position: relative; flex: none; }
@@ -394,10 +398,9 @@
     .hero > .lead, .hero > .hero-guides, .hero > .hero-video { grid-column: 1 / -1; }
     .rastik-mini { width: 46px; }
   }
-  @media (max-width: 350px) {
-    /* the smallest phones: the four menu links still fit on one line */
-    header nav a { padding: 4px 3px; font-size: .76rem; }
-  }
+  /* five menu links (with Vlog): smaller on narrow phones, two rows on the smallest */
+  @media (max-width: 420px) { header nav a { padding: 4px 3px; font-size: .76rem; } }
+  @media (max-width: 350px) { header nav { flex-wrap: wrap; justify-content: center; } }
 </style>
 </head>
 <body>
@@ -405,7 +408,7 @@
 
 <dialog id="intro" aria-labelledby="intro-title">
   <div class="intro-tape" aria-hidden="true"></div>
-  <div class="intro-body">
+  <div class="intro-body" data-nosnippet>
     <h2 id="intro-title">Welcome to GearGrow</h2>
     <p><strong>What this site is for:</strong> it helps parents work out what size of clothes, shoes and sports gear their child
       will need next season, so they can buy ahead and potentially save.</p>
@@ -417,6 +420,7 @@
   </div>
 </dialog>
 
+<div class="lang-offer" id="lang-offer" lang="sk" hidden data-nosnippet><span>Táto stránka je aj po slovensky.</span> <a href="/velkost-detskej-prilby/" hreflang="sk">Slovenská verzia</a><button type="button" aria-label="Zavrieť">×</button></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/en/" aria-label="GearGrow – back to top">
@@ -431,6 +435,7 @@
       <a href="#kalkulacka">Calculator</a>
       <a href="#navody">Guides</a>
       <a href="/en/#ako-to-funguje">How it works</a>
+      
       <a href="/en/#pre-obchody" class="cta">For shops</a>
     </nav>
     <span class="lang" role="group" aria-label="Jazyk / Language"><a href="/velkost-detskej-prilby/" hreflang="sk" lang="sk" aria-label="Slovenčina" title="Slovenčina"><svg viewBox="0 0 900 600" aria-hidden="true"><rect width="900" height="600" fill="#ee1c25"/><rect width="900" height="400" fill="#0b4ea2"/><rect width="900" height="200" fill="#fff"/><path d="M160 120H410V300Q410 450 285 500Q160 450 160 300Z" fill="#ee1c25" stroke="#fff" stroke-width="18"/><path d="M272 160h26v240h-26zM225 200h120v24H225zM205 258h160v26H205z" fill="#fff"/><path d="M172 405Q215 360 250 395Q285 342 320 395Q355 360 398 405Q378 462 285 494Q192 462 172 405Z" fill="#0b4ea2"/></svg></a><a href="/en/kids-helmet-size/" hreflang="en" lang="en" aria-label="English" title="English" aria-current="true"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="gb-s"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="gb-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#gb-s)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#gb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span>
@@ -1933,6 +1938,20 @@
     }
   }
 
+  // A visitor whose browser speaks the other language gets an offer to switch (no automatic redirect, see the top).
+  (function () {
+    var bar = $("lang-offer");
+    if (!bar) return;
+    var choice = null;
+    try { choice = localStorage.getItem("gg-lang"); } catch (e) { /* storage blocked */ }
+    var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    if (choice || (LANG === "sk") === /^(sk|cs)\b/i.test(first)) return;
+    function remember(code) { try { localStorage.setItem("gg-lang", code); } catch (e) { /* storage blocked */ } }
+    bar.hidden = false;
+    bar.querySelector("a").addEventListener("click", function () { remember(LANG === "sk" ? "en" : "sk"); });
+    bar.querySelector("button").addEventListener("click", function () { bar.hidden = true; remember(LANG); });
+  })();
+
   // The calculator video sits low on the home page: the button in the hero plays it in a dialog right away.
   var videoOpen = $("video-open");
   if (videoOpen) videoOpen.addEventListener("click", function () {
@@ -2086,7 +2105,9 @@
   $("intro-ok").addEventListener("click", closeIntro);
   var introSeen = null;
   try { introSeen = localStorage.getItem("gg-intro"); } catch (e) { /* storage blocked */ }
-  if (introSeen !== LANG) {
+  function openIntro() {
+    if (introSeen === LANG) return;
+    introSeen = LANG;
     try { localStorage.setItem("gg-intro", LANG); } catch (e) { /* storage blocked */ }
     if (typeof dlg.showModal === "function") {
       try { dlg.showModal(); $("intro-ok").focus(); } catch (err) { dlg.setAttribute("open", ""); }
@@ -2094,6 +2115,10 @@
       dlg.setAttribute("open", "");
     }
   }
+  // While the other language is offered, the notice waits: it opens in the language the visitor stays with.
+  var offer = $("lang-offer");
+  if (offer && !offer.hidden) offer.querySelector("button").addEventListener("click", openIntro);
+  else openIntro();
 })();
 </script>
 
