@@ -10,14 +10,61 @@
       "V tabuľke nájdete veľkosť kolesa podľa výšky vášho dieťaťa. Vek je len orientačný, rozhoduje výška. Ak je vaše dieťa na hranici dvoch veľkostí, rozhodne výška v apríli. Tú vypočíta bezplatná kalkulačka GearGrow z dátumu narodenia a dnešnej výšky."
     ],
     "images": [
-      {"file": "01.png", "alt": "Bicykel pod stromček: dostane ho na Vianoce, jazdiť bude v apríli. Kupujete veľkosť na dnes, alebo na jar?"},
-      {"file": "02.png", "alt": "Do jari ešte podrastie. Bicykel vyberajte podľa výšky, ktorú bude mať vaše dieťa na jar a v lete. Rozhoduje výška, nie vek."},
-      {"file": "03.png", "alt": "Veľkosť bicykla podľa výšky: 12 palcov 85 až 98 cm, 14 palcov 95 až 106 cm, 16 palcov 100 až 116 cm, 20 palcov 114 až 132 cm, 24 palcov 128 až 148 cm, 26 palcov 142 až 165 cm."},
-      {"file": "04.png", "alt": "Ako zmerať výšku: bez topánok, nohy spolu, päty a chrbát pri stene. Knihu položte na hlavu rovno ku stene. Zmerajte od zeme po spodnú hranu knihy."},
-      {"file": "05.png", "alt": "Na hranici dvoch veľkostí: pri výške 114 až 116 cm sedí 16 aj 20 palcov. Rozhodne výška v apríli, ktorú pre vaše dieťa vypočíta kalkulačka na geargrow.sk."},
-      {"file": "06.png", "alt": "Uložte si tabuľku na nákup. Kupujete bicykel na Vianoce, alebo až na jar?"}
+      {
+        "file": "01.png",
+        "alt": "Bicykel pod stromček: dostane ho na Vianoce, jazdiť bude v apríli. Kupujete veľkosť na dnes, alebo na jar?"
+      },
+      {
+        "file": "02.png",
+        "alt": "Do jari ešte podrastie. Bicykel vyberajte podľa výšky, ktorú bude mať vaše dieťa na jar a v lete. Rozhoduje výška, nie vek."
+      },
+      {
+        "file": "03.png",
+        "alt": "Veľkosť bicykla podľa výšky: 12 palcov 85 až 98 cm, 14 palcov 95 až 106 cm, 16 palcov 100 až 116 cm, 20 palcov 114 až 132 cm, 24 palcov 128 až 148 cm, 26 palcov 142 až 165 cm."
+      },
+      {
+        "file": "04.png",
+        "alt": "Ako zmerať výšku: bez topánok, nohy spolu, päty a chrbát pri stene. Knihu položte na hlavu rovno ku stene. Zmerajte od zeme po spodnú hranu knihy."
+      },
+      {
+        "file": "05.png",
+        "alt": "Na hranici dvoch veľkostí: pri výške 114 až 116 cm sedí 16 aj 20 palcov. Rozhodne výška v apríli, ktorú pre vaše dieťa vypočíta kalkulačka na geargrow.sk."
+      },
+      {
+        "file": "06.png",
+        "alt": "Uložte si tabuľku na nákup. Kupujete bicykel na Vianoce, alebo až na jar?"
+      }
     ],
     "video": null,
-    "links": [{"href": "/velkost-detskeho-bicykla/", "text": "Návod: veľkosť detského bicykla podľa výšky"}]
+    "links": [
+      {
+        "href": "/velkost-detskeho-bicykla/",
+        "text": "Návod: veľkosť detského bicykla podľa výšky"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-05-mikulas-zmerajte-chodidlo",
+    "date": "2026-12-05",
+    "format": "Reel",
+    "title": "Mikuláš: ako zmerať chodidlo na zimné topánky",
+    "description": "Kým dáte čižmičky do okna, zmerajte vášmu dieťaťu chodidlo. Stačia dve knihy a meter, rezervu pripočíta kalkulačka.",
+    "body": [
+      "Dnes večer čistíme čižmičky pre Mikuláša. Kým ich vyložíte do okna, zmerajte vášmu dieťaťu chodidlo. Stačia dve knihy a meter.",
+      "Ako zmerať chodidlo: vaše dieťa postavte pätou ku knihe pri stene, druhú knihu priložte k najdlhšiemu prstu rovnobežne s prvou a zmerajte vzdialenosť medzi knihami. Zmerajte obe nohy, platí dlhšia.",
+      "Rezervu na pohodlie a hrubú ponožku pripočíta kalkulačka GearGrow sama podľa typu obuvi. Pri zimných topánkach je to 1,5 cm."
+    ],
+    "images": [],
+    "video": {
+      "file": "video.mp4",
+      "poster": "poster.jpg",
+      "transcript": "Dnes večer dávame čižmičky do okna. Viete, akú veľkosť topánok bude vaše dieťa potrebovať vo februári? Vaše dieťa postavte pätou ku knihe pri stene. Druhú knihu priložte k najdlhšiemu prstu, rovnobežne s prvou, a zmerajte vzdialenosť medzi knihami. Zmerajte obe nohy, platí dlhšia. Rezervu na pohodlie a hrubú ponožku vám kalkulačka pripočíta sama, podľa typu obuvi. Pri zimných topánkach je to centimeter a pol. Akú veľkosť bude mať vaše dieťa vo februári, vám zadarmo vypočíta geargrow.sk."
+    },
+    "links": [
+      {
+        "href": "/velkost-detskej-obuvi/",
+        "text": "Návod: veľkosť detskej obuvi"
+      }
+    ]
   }
 ]
