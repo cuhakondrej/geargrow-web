@@ -2,7 +2,7 @@
 <html lang="sk" data-root="../" data-url-sk="/velkost-detskeho-oblecenia/" data-url-en="/en/kids-clothing-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-P83EF+MGDojmWdWlEFSliYqu/tB28vjVSzSVyaaNeBw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-BRMyemRJpcC8C/NIcOIahn1VBph1zuYPT1pSeLmm6wQ=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Tabuľka veľkostí detského oblečenia podľa výšky a veku | GearGrow">
@@ -421,7 +421,7 @@
     <p><strong>Veľkosti sú len odporúčané.</strong> Vychádzajú z rastových kriviek Svetovej zdravotníckej organizácie (WHO) a z vedeckých
       štúdií o raste chodidla. Nedokážu však na 100 % predpovedať, ako bude rásť práve vaše dieťa. Berte ich ako pomôcku, nie ako záruku,
       a pred kúpou porovnajte veľkosť s tabuľkou výrobcu.</p>
-    <p id="privacy-intro"><strong>Údaje o dieťati neukladáme.</strong> Všetko, čo zadáte, sa počíta len vo vašom zariadení a nikam sa neodosiela. Návštevnosť stránky meriame anonymne, bez cookies.</p>
+    <p id="privacy-intro"><strong>Údaje o dieťati neukladáme.</strong> Všetko, čo zadáte, sa počíta len vo vašom zariadení a nikam sa neodosiela. Návštevnosť stránky meriame anonymne, bez cookies.</p><p class="events-note">Výnimka: anonymne počítame, koľkokrát sa použije kalkulačka a zdieľanie veľkostí (cez Umami, bez cookies). Odosiela sa len názov udalosti, jazyk a druh vybranej veci, nikdy údaje o dieťati.</p>
     <button class="btn" id="intro-ok" type="button">Rozumiem, poďme na to</button>
   </div>
 </dialog>
@@ -749,7 +749,7 @@
         <a href="https://geargrow.sk/velkost-detskej-prilby/">Veľkosť detskej prilby</a>
         <a href="https://geargrow.sk/velkost-detskej-obuvi/">Veľkosť detskej obuvi</a>
         <a href="https://geargrow.sk/velkost-detskeho-oblecenia/">Veľkosti detského oblečenia</a></p>
-      <p id="privacy-foot">Údaje o dieťati sa neukladajú ani neodosielajú, všetky výpočty prebiehajú vo vašom zariadení. Návštevnosť stránky meriame anonymne a bez cookies (Cloudflare Web Analytics).</p>
+      <p id="privacy-foot">Údaje o dieťati sa neukladajú ani neodosielajú, všetky výpočty prebiehajú vo vašom zariadení. Návštevnosť stránky meriame anonymne a bez cookies (Cloudflare Web Analytics).</p><p class="events-note">Výnimka: anonymne počítame, koľkokrát sa použije kalkulačka a zdieľanie veľkostí (cez Umami, bez cookies). Odosiela sa len názov udalosti, jazyk a druh vybranej veci, nikdy údaje o dieťati.</p>
       <div class="src">
         <span>Zdroje:</span>
         <a href="https://www.who.int/tools/child-growth-standards/standards/length-height-for-age" rel="noopener" target="_blank">WHO rastové štandardy (0–5 r.)</a>
@@ -1767,7 +1767,7 @@
   // Anonymous usage counts (Umami Cloud, no cookies), off while site/build.py has no UMAMI_WEBSITE_ID. Each event
   // carries only its name and a few plain values (item id, language, how a link was shared) with the page path
   // without its #part, never anything about the child. Sent at most once per page view and event (key).
-  var EVENTS_WEBSITE = "";
+  var EVENTS_WEBSITE = "1f57355c-1c9f-405b-bade-0bec39aba259";
   var sentEvents = {};
   function track(name, data, key) {
     if (!EVENTS_WEBSITE || navigator.doNotTrack === "1" || location.protocol === "file:") return;

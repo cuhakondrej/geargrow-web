@@ -2,7 +2,7 @@
 <html lang="en" data-root="../../" data-url-sk="/velkost-detskeho-oblecenia/" data-url-en="/en/kids-clothing-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-W6WfEkEWETEe6mXZlG/MQYomZaiQR8bgKpZSqwuOohQ=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-JjbHe7LAK8UywGSd6bQ0XFPs6jBr3eU8cafYDIRCTnA=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Kids&#x27; Clothing Size Chart by Height and Age (EU) | GearGrow">
@@ -421,7 +421,7 @@
     <p><strong>Sizes are recommendations only.</strong> They are based on the growth curves of the World Health Organization (WHO) and on
       scientific studies of foot growth. They cannot predict with 100% certainty how your child will grow. Treat them as a guide, not a
       guarantee, and compare the size with the brand's size chart before you buy.</p>
-    <p id="privacy-intro"><strong>We don't store your child's data.</strong> Everything you enter is calculated on your device only and is not sent anywhere. We count visits anonymously, without cookies.</p>
+    <p id="privacy-intro"><strong>We don't store your child's data.</strong> Everything you enter is calculated on your device only and is not sent anywhere. We count visits anonymously, without cookies.</p><p class="events-note">One exception: we count anonymously how often the calculator and size sharing are used (with Umami, without cookies). Only the event name, the language and the type of item are sent, never anything about your child.</p>
     <button class="btn" id="intro-ok" type="button">Got it, let's start</button>
   </div>
 </dialog>
@@ -739,7 +739,7 @@
         <a href="https://geargrow.sk/en/kids-helmet-size/">Kids' helmet sizes</a>
         <a href="https://geargrow.sk/en/kids-shoe-size/">Kids' shoe sizes</a>
         <a href="https://geargrow.sk/en/kids-clothing-size/">Kids' clothing sizes</a></p>
-      <p id="privacy-foot">Your child's data is not stored or sent anywhere; all calculations run on your device. We count visits anonymously and without cookies (Cloudflare Web Analytics).</p>
+      <p id="privacy-foot">Your child's data is not stored or sent anywhere; all calculations run on your device. We count visits anonymously and without cookies (Cloudflare Web Analytics).</p><p class="events-note">One exception: we count anonymously how often the calculator and size sharing are used (with Umami, without cookies). Only the event name, the language and the type of item are sent, never anything about your child.</p>
       <div class="src">
         <span>Sources:</span>
         <a href="https://www.who.int/tools/child-growth-standards/standards/length-height-for-age" rel="noopener" target="_blank">WHO growth standards (0–5 y)</a>
@@ -1757,7 +1757,7 @@
   // Anonymous usage counts (Umami Cloud, no cookies), off while site/build.py has no UMAMI_WEBSITE_ID. Each event
   // carries only its name and a few plain values (item id, language, how a link was shared) with the page path
   // without its #part, never anything about the child. Sent at most once per page view and event (key).
-  var EVENTS_WEBSITE = "";
+  var EVENTS_WEBSITE = "1f57355c-1c9f-405b-bade-0bec39aba259";
   var sentEvents = {};
   function track(name, data, key) {
     if (!EVENTS_WEBSITE || navigator.doNotTrack === "1" || location.protocol === "file:") return;
