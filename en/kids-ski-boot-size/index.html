@@ -2,7 +2,7 @@
 <html lang="en" data-root="../../" data-url-sk="/velkost-detskych-lyziarok/" data-url-en="/en/kids-ski-boot-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-5qw+T9vC78Q1rlFXTXpkSi+x/UywdQt1zkMGk9dGLGs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-9Gyy0C2FTfUYgtCYshbPmmwvdigInHjlb3iPQMZMs/Q=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Kids&#x27; Ski Boot Size (Mondopoint) – Calculator and Chart | GearGrow">
@@ -20,7 +20,13 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#fffcf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1c2a" media="(prefers-color-scheme: dark)">
-<meta property="og:image" content="https://geargrow.sk/icon-512.png">
+<meta property="og:site_name" content="GearGrow">
+<meta property="og:image" content="https://geargrow.sk/og-vianoce-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gift in the right size: clothing, shoe and gear sizes for a child">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GearGrow","item":"https://geargrow.sk/en/"},{"@type":"ListItem","position":2,"name":"Ski boots","item":"https://geargrow.sk/en/kids-ski-boot-size/"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is Mondopoint for ski boots?","acceptedAnswer":{"@type":"Answer","text":"Mondopoint (MP) is the foot length in centimetres, for example 21.5. It's the most precise way to size ski boots, so most makers use it. The calculator adds a small 5 mm of room to the foot."}},{"@type":"Question","name":"How do I convert Mondopoint to EU sizes?","acceptedAnswer":{"@type":"Answer","text":"For a 20 cm foot it's MP 20.5, roughly EU 32. The table above gives the conversion for other lengths. Conversions differ a little between brands; Mondopoint is more reliable."}},{"@type":"Question","name":"Should I buy ski boots one size bigger?","acceptedAnswer":{"@type":"Answer","text":"We don't recommend it. In a boot that is too big the foot slides, the child controls the skis less well and tires faster. If you want boots for several seasons, choose adjustable ones that extend by 2 to 3 sizes."}},{"@type":"Question","name":"How do I check ski boots in the shop?","acceptedAnswer":{"@type":"Answer","text":"Take out the liner and have your child put their foot in the shell, toes right at the front. Behind the heel there should be a gap about an adult finger wide, 1.5 to 2 cm. Then put the liner back, close the buckles and check that the heel doesn't lift when leaning forward."}}]}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1cf2a7a0f417466692ab8e644a200949"}'></script><!-- End Cloudflare Web Analytics -->
 <title>Kids&#x27; Ski Boot Size (Mondopoint) – Calculator and Chart | GearGrow</title>
@@ -1733,6 +1739,25 @@
     });
   }
 
+  // Anonymous usage counts (Umami Cloud, no cookies), off while site/build.py has no UMAMI_WEBSITE_ID. Each event
+  // carries only its name and a few plain values (item id, language, how a link was shared) with the page path
+  // without its #part, never anything about the child. Sent at most once per page view and event (key).
+  var EVENTS_WEBSITE = "";
+  var sentEvents = {};
+  function track(name, data, key) {
+    if (!EVENTS_WEBSITE || navigator.doNotTrack === "1" || location.protocol === "file:") return;
+    var k = name + "|" + (key || "");
+    if (sentEvents[k]) return;
+    sentEvents[k] = true;
+    var payload = { website: EVENTS_WEBSITE, hostname: location.hostname, language: navigator.language || "",
+      url: location.pathname, referrer: "", title: document.title, screen: "", name: name, data: data || {} };
+    try {
+      fetch("https://gateway.umami.is/api/send", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "event", payload: payload }), keepalive: true, credentials: "omit" }).catch(function () {});
+    } catch (e) { /* old browser or blocked: nothing to do */ }
+  }
+  window.GearGrowEvents = { track: track };   // used by share.js
+
   // Anonymous feedback through a Google Form; hidden while "action" is empty.
   // action = the form address ending in /formResponse, fields = question ids "entry.123456789".
   var FEEDBACK = {
@@ -1919,6 +1944,7 @@
         result.insertBefore(warn, result.firstChild);
       }
       renderFeedback(child, itemSel.value, r);
+      if (touched && !pend.length) track("calc_result", { item: itemSel.value, lang: LANG }, itemSel.value);
       renderOffers(itemSel.value, r, pend.length > 0);
     } catch (e) {
       if (!(e instanceof G.SizingError)) throw e;
@@ -2116,7 +2142,7 @@
 })();
 </script>
 <!-- Sharing sizes by link (src/share.js): needs the engine and the calculator above, so it comes last. -->
-<script src="../../share-1.0.0.js"></script>
+<script src="../../share-1.1.0.js"></script>
 
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="en" data-root="../../" data-url-sk="/velkost-detskej-obuvi/" data-url-en="/en/kids-shoe-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-lOg2H5nLW/oDRYojijxKCP9cZGPDV9QivuBkUfUesp0=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-BLeMEKbFHf+Ml5WDE0MD6HlLPFFdoQyynekoah8SNwk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Kids&#x27; Shoe Size by Foot Length – EU Size Chart | GearGrow">
@@ -20,7 +20,13 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#fffcf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1c2a" media="(prefers-color-scheme: dark)">
-<meta property="og:image" content="https://geargrow.sk/icon-512.png">
+<meta property="og:site_name" content="GearGrow">
+<meta property="og:image" content="https://geargrow.sk/og-vianoce-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gift in the right size: clothing, shoe and gear sizes for a child">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GearGrow","item":"https://geargrow.sk/en/"},{"@type":"ListItem","position":2,"name":"Shoes","item":"https://geargrow.sk/en/kids-shoe-size/"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How much bigger should kids' shoes be than the foot?","acceptedAnswer":{"@type":"Answer","text":"The inside length should be about 12 mm longer than the foot for trainers and 15 mm for winter boots. For a 17 cm foot that is an inside length of 18.2 cm (EU 27) for trainers and 18.5 cm (EU 28) for winter boots. More room doesn't help the foot; the child just trips."}},{"@type":"Question","name":"How can I find the shoe size without trying shoes on?","acceptedAnswer":{"@type":"Answer","text":"Measure the foot, add the room for the type of shoe and look for a shoe with that insole length. Most online shops list it in their size chart. The calculator above gives the inside length and a guide EU size for the date your child will wear the shoes."}},{"@type":"Question","name":"Why doesn't the same size fit at different brands?","acceptedAnswer":{"@type":"Answer","text":"Makers size shoes differently, and the same EU size can be longer or shorter by half to a whole size. Compare the insole length in centimetres, not the size number."}},{"@type":"Question","name":"Can I buy winter boots one size bigger?","acceptedAnswer":{"@type":"Answer","text":"Winter boots already allow more room for thicker socks (15 mm). We don't recommend going bigger still: the foot slides and the child trips more easily. If you buy ahead, the calculator allows for how much the foot will grow by winter."}},{"@type":"Question","name":"How often do children need new shoes?","acceptedAnswer":{"@type":"Answer","text":"Up to age three feet grow fastest, so check the size every two to three months. School children usually need new shoes once a season. The calculator works out what size your child will need in a few months."}}]}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1cf2a7a0f417466692ab8e644a200949"}'></script><!-- End Cloudflare Web Analytics -->
 <title>Kids&#x27; Shoe Size by Foot Length – EU Size Chart | GearGrow</title>
@@ -1757,6 +1763,25 @@
     });
   }
 
+  // Anonymous usage counts (Umami Cloud, no cookies), off while site/build.py has no UMAMI_WEBSITE_ID. Each event
+  // carries only its name and a few plain values (item id, language, how a link was shared) with the page path
+  // without its #part, never anything about the child. Sent at most once per page view and event (key).
+  var EVENTS_WEBSITE = "";
+  var sentEvents = {};
+  function track(name, data, key) {
+    if (!EVENTS_WEBSITE || navigator.doNotTrack === "1" || location.protocol === "file:") return;
+    var k = name + "|" + (key || "");
+    if (sentEvents[k]) return;
+    sentEvents[k] = true;
+    var payload = { website: EVENTS_WEBSITE, hostname: location.hostname, language: navigator.language || "",
+      url: location.pathname, referrer: "", title: document.title, screen: "", name: name, data: data || {} };
+    try {
+      fetch("https://gateway.umami.is/api/send", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "event", payload: payload }), keepalive: true, credentials: "omit" }).catch(function () {});
+    } catch (e) { /* old browser or blocked: nothing to do */ }
+  }
+  window.GearGrowEvents = { track: track };   // used by share.js
+
   // Anonymous feedback through a Google Form; hidden while "action" is empty.
   // action = the form address ending in /formResponse, fields = question ids "entry.123456789".
   var FEEDBACK = {
@@ -1943,6 +1968,7 @@
         result.insertBefore(warn, result.firstChild);
       }
       renderFeedback(child, itemSel.value, r);
+      if (touched && !pend.length) track("calc_result", { item: itemSel.value, lang: LANG }, itemSel.value);
       renderOffers(itemSel.value, r, pend.length > 0);
     } catch (e) {
       if (!(e instanceof G.SizingError)) throw e;
@@ -2140,7 +2166,7 @@
 })();
 </script>
 <!-- Sharing sizes by link (src/share.js): needs the engine and the calculator above, so it comes last. -->
-<script src="../../share-1.0.0.js"></script>
+<script src="../../share-1.1.0.js"></script>
 
 </body>
 </html>

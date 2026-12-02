@@ -2,7 +2,7 @@
 <html lang="sk" data-root="../" data-url-sk="/velkost-detskych-lyziarok/" data-url-en="/en/kids-ski-boot-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-dfJ40BNcmqXVIRxZzl2lRGNOCKnDGQRMoG8+OyHlqPk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-5QKTNyuI9pu7lH0ZiZ9FHI5zvjiKkVpkZ/sxMh6y95c=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Veľkosť detských lyžiarok (Mondopoint) – kalkulačka a tabuľka | GearGrow">
@@ -20,7 +20,13 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#fffcf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1c2a" media="(prefers-color-scheme: dark)">
-<meta property="og:image" content="https://geargrow.sk/icon-512.png">
+<meta property="og:site_name" content="GearGrow">
+<meta property="og:image" content="https://geargrow.sk/og-vianoce-sk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Darček v správnej veľkosti: veľkosti oblečenia, obuvi a výbavy pre dieťa">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GearGrow","item":"https://geargrow.sk/"},{"@type":"ListItem","position":2,"name":"Lyžiarky","item":"https://geargrow.sk/velkost-detskych-lyziarok/"}]},{"@type":"FAQPage","inLanguage":"sk","mainEntity":[{"@type":"Question","name":"Čo je Mondopoint pri lyžiarkach?","acceptedAnswer":{"@type":"Answer","text":"Mondopoint (MP) je dĺžka chodidla v centimetroch, napríklad 21,5. Je to najpresnejšie označenie lyžiarok, preto ho uvádza väčšina výrobcov. Kalkulačka k chodidlu pripočíta malú rezervu 5 mm."}},{"@type":"Question","name":"Ako previesť Mondopoint na veľkosť EU?","acceptedAnswer":{"@type":"Answer","text":"Pri chodidle 20 cm je to MP 20,5, čo je približne EU 32. Prevod pre ďalšie dĺžky nájdete v tabuľke vyššie. Prevod sa medzi značkami mierne líši, spoľahlivejší je Mondopoint."}},{"@type":"Question","name":"Kúpiť lyžiarky o číslo väčšie?","acceptedAnswer":{"@type":"Answer","text":"Neodporúčame. V priveľkej lyžiarke sa noha posúva, dieťa horšie ovláda lyže a rýchlejšie sa unaví. Ak chcete lyžiarky na viac sezón, vyberte nastaviteľné, ktoré sa dajú predĺžiť o 2 až 3 veľkosti."}},{"@type":"Question","name":"Ako vyskúšať lyžiarky v obchode?","acceptedAnswer":{"@type":"Answer","text":"Vyberte vnútornú vložku a nechajte dieťa vložiť nohu do skeletu, prstami až dopredu. Za pätou má ostať medzera asi na šírku prsta dospelého, 1,5 až 2 cm. Potom vložku vráťte, zapnite pracky a skontrolujte, či sa päta pri predklone nedvíha."}}]},{"@type":"VideoObject","name":"Ako zmerať chodidlo dieťaťa","description":"Ako doma presne zmerať dĺžku chodidla dieťaťa pomocou papiera a dvoch kníh, a čo s číslom urobiť.","inLanguage":"sk","thumbnailUrl":"https://geargrow.sk/videa/meranie-chodidla.jpg","contentUrl":"https://geargrow.sk/videa/meranie-chodidla.mp4","uploadDate":"2026-11-30","duration":"PT42S"}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1cf2a7a0f417466692ab8e644a200949"}'></script><!-- End Cloudflare Web Analytics -->
 <title>Veľkosť detských lyžiarok (Mondopoint) – kalkulačka a tabuľka | GearGrow</title>
@@ -1744,6 +1750,25 @@
     });
   }
 
+  // Anonymous usage counts (Umami Cloud, no cookies), off while site/build.py has no UMAMI_WEBSITE_ID. Each event
+  // carries only its name and a few plain values (item id, language, how a link was shared) with the page path
+  // without its #part, never anything about the child. Sent at most once per page view and event (key).
+  var EVENTS_WEBSITE = "";
+  var sentEvents = {};
+  function track(name, data, key) {
+    if (!EVENTS_WEBSITE || navigator.doNotTrack === "1" || location.protocol === "file:") return;
+    var k = name + "|" + (key || "");
+    if (sentEvents[k]) return;
+    sentEvents[k] = true;
+    var payload = { website: EVENTS_WEBSITE, hostname: location.hostname, language: navigator.language || "",
+      url: location.pathname, referrer: "", title: document.title, screen: "", name: name, data: data || {} };
+    try {
+      fetch("https://gateway.umami.is/api/send", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "event", payload: payload }), keepalive: true, credentials: "omit" }).catch(function () {});
+    } catch (e) { /* old browser or blocked: nothing to do */ }
+  }
+  window.GearGrowEvents = { track: track };   // used by share.js
+
   // Anonymous feedback through a Google Form; hidden while "action" is empty.
   // action = the form address ending in /formResponse, fields = question ids "entry.123456789".
   var FEEDBACK = {
@@ -1930,6 +1955,7 @@
         result.insertBefore(warn, result.firstChild);
       }
       renderFeedback(child, itemSel.value, r);
+      if (touched && !pend.length) track("calc_result", { item: itemSel.value, lang: LANG }, itemSel.value);
       renderOffers(itemSel.value, r, pend.length > 0);
     } catch (e) {
       if (!(e instanceof G.SizingError)) throw e;
@@ -2127,7 +2153,7 @@
 })();
 </script>
 <!-- Sharing sizes by link (src/share.js): needs the engine and the calculator above, so it comes last. -->
-<script src="../share-1.0.0.js"></script>
+<script src="../share-1.1.0.js"></script>
 
 </body>
 </html>

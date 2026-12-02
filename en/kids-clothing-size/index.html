@@ -2,7 +2,7 @@
 <html lang="en" data-root="../../" data-url-sk="/velkost-detskeho-oblecenia/" data-url-en="/en/kids-clothing-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-fZoTEI8s8w7Vz9YZr08579CrmyF0ERaIMnxyEmy+p2E=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-W6WfEkEWETEe6mXZlG/MQYomZaiQR8bgKpZSqwuOohQ=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Kids&#x27; Clothing Size Chart by Height and Age (EU) | GearGrow">
@@ -20,7 +20,13 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#fffcf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1c2a" media="(prefers-color-scheme: dark)">
-<meta property="og:image" content="https://geargrow.sk/icon-512.png">
+<meta property="og:site_name" content="GearGrow">
+<meta property="og:image" content="https://geargrow.sk/og-vianoce-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gift in the right size: clothing, shoe and gear sizes for a child">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GearGrow","item":"https://geargrow.sk/en/"},{"@type":"ListItem","position":2,"name":"Clothing","item":"https://geargrow.sk/en/kids-clothing-size/"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What clothing size for a 4-year-old?","acceptedAnswer":{"@type":"Answer","text":"A 4-year-old of average height is about 103 cm tall, so size 104 usually fits. For winter, when they'll have grown a little, 110 is the safer choice. Children differ in height, though, so choose by height, not age."}},{"@type":"Question","name":"What does size 110/116 mean?","acceptedAnswer":{"@type":"Answer","text":"A double size combines two sizes: the item fits children about 105 to 116 cm tall. It is looser at the lower height and snugger near the upper limit."}},{"@type":"Question","name":"Is it worth buying clothes one size bigger?","acceptedAnswer":{"@type":"Answer","text":"If your child is close to the upper limit of a size, yes: the larger size lasts the whole season. Otherwise clothes that are too big are impractical, with sleeves and legs getting in the way. The calculator above recommends the larger size when your child is on the border."}},{"@type":"Question","name":"Why doesn't the size for my child's age fit?","acceptedAnswer":{"@type":"Answer","text":"Children of the same age can differ in height by 15 cm. The age on the label is just an average, so your child's height is what counts."}},{"@type":"Question","name":"What size is 3–4 years?","acceptedAnswer":{"@type":"Answer","text":"A 3–4 years label usually matches size 104, a height of 99 to 104 cm. 4–5 years is usually 110 and 5–6 years 116. It's better to compare your child's height with the maker's chart."}}]}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1cf2a7a0f417466692ab8e644a200949"}'></script><!-- End Cloudflare Web Analytics -->
 <title>Kids&#x27; Clothing Size Chart by Height and Age (EU) | GearGrow</title>
@@ -1748,6 +1754,25 @@
     });
   }
 
+  // Anonymous usage counts (Umami Cloud, no cookies), off while site/build.py has no UMAMI_WEBSITE_ID. Each event
+  // carries only its name and a few plain values (item id, language, how a link was shared) with the page path
+  // without its #part, never anything about the child. Sent at most once per page view and event (key).
+  var EVENTS_WEBSITE = "";
+  var sentEvents = {};
+  function track(name, data, key) {
+    if (!EVENTS_WEBSITE || navigator.doNotTrack === "1" || location.protocol === "file:") return;
+    var k = name + "|" + (key || "");
+    if (sentEvents[k]) return;
+    sentEvents[k] = true;
+    var payload = { website: EVENTS_WEBSITE, hostname: location.hostname, language: navigator.language || "",
+      url: location.pathname, referrer: "", title: document.title, screen: "", name: name, data: data || {} };
+    try {
+      fetch("https://gateway.umami.is/api/send", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "event", payload: payload }), keepalive: true, credentials: "omit" }).catch(function () {});
+    } catch (e) { /* old browser or blocked: nothing to do */ }
+  }
+  window.GearGrowEvents = { track: track };   // used by share.js
+
   // Anonymous feedback through a Google Form; hidden while "action" is empty.
   // action = the form address ending in /formResponse, fields = question ids "entry.123456789".
   var FEEDBACK = {
@@ -1934,6 +1959,7 @@
         result.insertBefore(warn, result.firstChild);
       }
       renderFeedback(child, itemSel.value, r);
+      if (touched && !pend.length) track("calc_result", { item: itemSel.value, lang: LANG }, itemSel.value);
       renderOffers(itemSel.value, r, pend.length > 0);
     } catch (e) {
       if (!(e instanceof G.SizingError)) throw e;
@@ -2131,7 +2157,7 @@
 })();
 </script>
 <!-- Sharing sizes by link (src/share.js): needs the engine and the calculator above, so it comes last. -->
-<script src="../../share-1.0.0.js"></script>
+<script src="../../share-1.1.0.js"></script>
 
 </body>
 </html>

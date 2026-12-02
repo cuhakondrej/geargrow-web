@@ -2,7 +2,7 @@
 <html lang="en" data-root="../../" data-url-sk="/dlzka-detskych-beziek/" data-url-en="/en/kids-cross-country-ski-length/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-fy04oiC396j6pSJ+Z09nPYIJWIbyCXAh5+VyaObvo44=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-vxiU+rjBNlyOp3DmBLjmiRPZWrAsPiY2AoWN8B01Sfk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Kids&#x27; Cross-Country Ski Length by Height – Chart | GearGrow">
@@ -20,7 +20,13 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#fffcf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1c2a" media="(prefers-color-scheme: dark)">
-<meta property="og:image" content="https://geargrow.sk/icon-512.png">
+<meta property="og:site_name" content="GearGrow">
+<meta property="og:image" content="https://geargrow.sk/og-vianoce-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gift in the right size: clothing, shoe and gear sizes for a child">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GearGrow","item":"https://geargrow.sk/en/"},{"@type":"ListItem","position":2,"name":"Cross-country skis","item":"https://geargrow.sk/en/kids-cross-country-ski-length/"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How long should cross-country skis be for a 6-year-old?","acceptedAnswer":{"@type":"Answer","text":"An average 6-year-old is about 115 cm tall, so classic skis about 125 to 135 cm long fit. Beginners take the shorter end of the range; children who already ski confidently, the longer end."}},{"@type":"Question","name":"Can I buy longer skis so they last more seasons?","acceptedAnswer":{"@type":"Answer","text":"A little: a child who skis confidently can handle skis at the upper limit, height + 20 cm. A beginner on skis that are too long finds climbing and turning harder. The calculator chooses the length by the height in winter."}},{"@type":"Question","name":"Fish scales or grip wax?","acceptedAnswer":{"@type":"Answer","text":"For children, fish-scale skis are best. They need no grip wax, work in different temperatures and make it easier to learn to push off."}},{"@type":"Question","name":"How long should cross-country poles be for a child?","acceptedAnswer":{"@type":"Answer","text":"For classic, up to the armpit, about 83% of the child's height. For skating, longer, up to the chin or mouth, about 90% of the height."}},{"@type":"Question","name":"Are NNN and Prolink boots compatible?","acceptedAnswer":{"@type":"Answer","text":"Yes, NNN, Prolink and Turnamic boots fit all three types of binding. Only the older SNS system doesn't fit them."}}]}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1cf2a7a0f417466692ab8e644a200949"}'></script><!-- End Cloudflare Web Analytics -->
 <title>Kids&#x27; Cross-Country Ski Length by Height – Chart | GearGrow</title>
@@ -1736,6 +1742,25 @@
     });
   }
 
+  // Anonymous usage counts (Umami Cloud, no cookies), off while site/build.py has no UMAMI_WEBSITE_ID. Each event
+  // carries only its name and a few plain values (item id, language, how a link was shared) with the page path
+  // without its #part, never anything about the child. Sent at most once per page view and event (key).
+  var EVENTS_WEBSITE = "";
+  var sentEvents = {};
+  function track(name, data, key) {
+    if (!EVENTS_WEBSITE || navigator.doNotTrack === "1" || location.protocol === "file:") return;
+    var k = name + "|" + (key || "");
+    if (sentEvents[k]) return;
+    sentEvents[k] = true;
+    var payload = { website: EVENTS_WEBSITE, hostname: location.hostname, language: navigator.language || "",
+      url: location.pathname, referrer: "", title: document.title, screen: "", name: name, data: data || {} };
+    try {
+      fetch("https://gateway.umami.is/api/send", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "event", payload: payload }), keepalive: true, credentials: "omit" }).catch(function () {});
+    } catch (e) { /* old browser or blocked: nothing to do */ }
+  }
+  window.GearGrowEvents = { track: track };   // used by share.js
+
   // Anonymous feedback through a Google Form; hidden while "action" is empty.
   // action = the form address ending in /formResponse, fields = question ids "entry.123456789".
   var FEEDBACK = {
@@ -1922,6 +1947,7 @@
         result.insertBefore(warn, result.firstChild);
       }
       renderFeedback(child, itemSel.value, r);
+      if (touched && !pend.length) track("calc_result", { item: itemSel.value, lang: LANG }, itemSel.value);
       renderOffers(itemSel.value, r, pend.length > 0);
     } catch (e) {
       if (!(e instanceof G.SizingError)) throw e;
@@ -2119,7 +2145,7 @@
 })();
 </script>
 <!-- Sharing sizes by link (src/share.js): needs the engine and the calculator above, so it comes last. -->
-<script src="../../share-1.0.0.js"></script>
+<script src="../../share-1.1.0.js"></script>
 
 </body>
 </html>
