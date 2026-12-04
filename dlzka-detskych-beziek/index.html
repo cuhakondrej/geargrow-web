@@ -2,7 +2,7 @@
 <html lang="sk" data-root="../" data-url-sk="/dlzka-detskych-beziek/" data-url-en="/en/kids-cross-country-ski-length/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-VovAZJsOkbf/mmILY2dJI1Y4om1LL1nlhuYg0HGQq3U=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-2x+qQI/ilDtcOk4EKDvM+ZbsAm4kcC49GEaGt1nWRdQ=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Aké dlhé bežky pre dieťa? Tabuľka dĺžky podľa výšky | GearGrow">
@@ -186,6 +186,11 @@
   .result { background: linear-gradient(180deg, var(--p-mint), var(--surface) 150px); border-top: 6px solid var(--tape); }
   .result { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 76px); display: grid; gap: 14px; }
   .result .label { color: var(--muted); font-size: .88rem; }
+  .offers-hint { margin: 4px 0 10px; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent-soft);
+    color: var(--mint-ink); font-size: .9rem; }
+  .offers-hint strong { color: var(--mint-ink); }
+  .offers-hint button { background: none; border: 0; padding: 0; margin-left: 4px; color: var(--mint-ink); font: inherit; font-weight: 700;
+    text-decoration: underline; cursor: pointer; }
   .sex-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 8px; font-size: .9rem; }
   .sex-line strong { font-weight: 800; }
   .sex-line.unknown { color: var(--warn); }
@@ -407,6 +412,8 @@
   .intro-body p { color: var(--muted); }
   .intro-body p strong { color: var(--ink); }
   .intro-body .btn { justify-self: start; margin-top: 4px; }
+  .intro-body p.intro-news { background: var(--accent-soft); color: var(--mint-ink); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 12px; }
+  .intro-body p.intro-news strong { color: var(--mint-ink); }
 
   @media (max-width: 860px) {
     .calc { grid-template-columns: minmax(0, 1fr); }
@@ -444,6 +451,7 @@
   <div class="intro-tape" aria-hidden="true"></div>
   <div class="intro-body" data-nosnippet>
     <h2 id="intro-title">Vitajte na GearGrow</h2>
+    <p class="intro-news"><strong>Novinka: porovnávač cien topánok.</strong> Pri detskej obuvi teraz pod výsledkom nájdete topánky zo 4 partnerských e-shopov v správnej veľkosti podľa dĺžky stielky. Zoradiť si ich môžete podľa toho, ako sedia, alebo od najlacnejších.</p>
     <p><strong>Na čo stránka slúži:</strong> pomáha rodičom určiť, akú veľkosť oblečenia, obuvi a športovej výbavy bude dieťa
       potrebovať v nadchádzajúcej sezóne, aby mohli nakúpiť v predstihu a potenciálne ušetriť.</p>
     <p><strong>Veľkosti sú len odporúčané.</strong> Vychádzajú z rastových kriviek Svetovej zdravotníckej organizácie (WHO) a z vedeckých
@@ -2239,6 +2247,14 @@
       refresh();
       var disc = result.querySelector(".disclaimer");
       result.insertBefore(box, disc || null);
+      // a short note near the top of the result, so the offers far below are not missed
+      var hint = document.createElement("p");
+      hint.className = "offers-hint";
+      hint.innerHTML = "<strong>Novinka:</strong> pod výsledkom nájdete aj porovnávač cien topánok v tejto veľkosti." +
+        '<button type="button">Pozrieť ponuky ↓</button>';
+      hint.querySelector("button").addEventListener("click", function () { box.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      var line = result.querySelector(".sex-line");
+      if (line) line.after(hint); else result.insertBefore(hint, result.firstChild);
     }).catch(function () { /* no offers here (preview, offline): the result stands on its own */ });
   }
   /*/OFFERS*/

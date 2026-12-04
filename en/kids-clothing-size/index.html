@@ -186,6 +186,11 @@
   .result { background: linear-gradient(180deg, var(--p-mint), var(--surface) 150px); border-top: 6px solid var(--tape); }
   .result { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 76px); display: grid; gap: 14px; }
   .result .label { color: var(--muted); font-size: .88rem; }
+  .offers-hint { margin: 4px 0 10px; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent-soft);
+    color: var(--mint-ink); font-size: .9rem; }
+  .offers-hint strong { color: var(--mint-ink); }
+  .offers-hint button { background: none; border: 0; padding: 0; margin-left: 4px; color: var(--mint-ink); font: inherit; font-weight: 700;
+    text-decoration: underline; cursor: pointer; }
   .sex-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 8px; font-size: .9rem; }
   .sex-line strong { font-weight: 800; }
   .sex-line.unknown { color: var(--warn); }
@@ -407,6 +412,8 @@
   .intro-body p { color: var(--muted); }
   .intro-body p strong { color: var(--ink); }
   .intro-body .btn { justify-self: start; margin-top: 4px; }
+  .intro-body p.intro-news { background: var(--accent-soft); color: var(--mint-ink); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 12px; }
+  .intro-body p.intro-news strong { color: var(--mint-ink); }
 
   @media (max-width: 860px) {
     .calc { grid-template-columns: minmax(0, 1fr); }
