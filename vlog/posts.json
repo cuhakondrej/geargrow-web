@@ -66,5 +66,28 @@
         "text": "Návod: veľkosť detskej obuvi"
       }
     ]
+  },
+  {
+    "slug": "2026-12-05-porovnavac-cien-obuvi",
+    "date": "2026-12-05",
+    "format": "Reel",
+    "title": "Novinka: porovnávač cien detskej obuvi",
+    "description": "Kalkulačka na geargrow.sk po výpočte veľkosti hneď ukáže topánky, ktoré vášmu dieťaťu v tej veľkosti sedia.",
+    "body": [
+      "Na geargrow.sk sme spustili porovnávač cien detskej obuvi. Kalkulačka vypočíta veľkosť topánok a hneď pod výsledkom ukáže topánky, ktoré v tej veľkosti sedia.",
+      "Ponuky vyberá podľa vnútornej dĺžky topánky (stielky), nie podľa čísla na krabici. Zatiaľ sú v ňom ponuky zo štyroch e-shopov a pracujeme na pridaní ďalších."
+    ],
+    "images": [],
+    "video": {
+      "file": "video.mp4",
+      "poster": "poster.jpg",
+      "transcript": "Mám pre vás skvelú novinku! Na GearGrow.sk sme spustili porovnávač cien detskej obuvi. Kalkulačka vypočíta veľkosť topánok a hneď pod výsledkom ukáže topánky, ktoré v tej veľkosti sedia. Zatiaľ zo štyroch e-shopov a pracujeme na pridaní ďalších. Napíšte do komentára VEĽKOSŤ a pošlem vám odkaz."
+    },
+    "links": [
+      {
+        "href": "/velkost-detskej-obuvi/",
+        "text": "Návod: veľkosť detskej obuvi"
+      }
+    ]
   }
 ]
