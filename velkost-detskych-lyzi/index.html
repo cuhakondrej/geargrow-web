@@ -2,7 +2,7 @@
 <html lang="sk" data-root="../" data-url-sk="/velkost-detskych-lyzi/" data-url-en="/en/kids-ski-length/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-nP+HFwxkheywlZTU8UWZpcb2ec9CNkIyVDmVcSWctcU=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-W8/WzZx/R9G9z+J6/EtB7T9J2sJPXqa3k+5EHikJdKs=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Aké dlhé lyže pre dieťa? Kalkulačka a tabuľka dĺžky lyží | GearGrow">
@@ -186,6 +186,11 @@
   .result { background: linear-gradient(180deg, var(--p-mint), var(--surface) 150px); border-top: 6px solid var(--tape); }
   .result { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 76px); display: grid; gap: 14px; }
   .result .label { color: var(--muted); font-size: .88rem; }
+  .sex-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 8px; font-size: .9rem; }
+  .sex-line strong { font-weight: 800; }
+  .sex-line.unknown { color: var(--warn); }
+  .sex-line .sex-change { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-weight: 700;
+    text-decoration: underline; cursor: pointer; }
   .size { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 9vw, 4rem); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .alts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .9rem; color: var(--muted); }
   .chip { background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -317,8 +322,31 @@
   .shop-offer .o-fit { color: var(--accent); font-weight: 700; }
   .shop-offer .o-price { font-weight: 800; white-space: nowrap; text-align: right; }
   .shop-offer .o-price small { display: block; font-weight: 600; color: var(--accent); }
+  .shop-offer .o-price small.later { color: var(--muted); }
   .shop-offers .offers-more { width: 100%; margin: 2px 0 8px; }
   .shop-offers .offers-note { margin: 6px 0 0; font-size: .76rem; color: var(--muted); }
+  .shop-offers .offers-empty { margin: 0 0 8px; font-size: .88rem; }
+  .offers-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 10px; font-size: .9rem; }
+  .offers-tools .offers-sort-t { font-weight: 600; color: var(--ink); }
+  .sort-seg { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+  .sort-seg input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+  .sort-seg label { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
+    font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .sort-seg input:checked + label { background: var(--accent-soft); color: var(--mint-ink); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sort-seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bf-toggle input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+  .bf-toggle label { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--bg); font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .bf-toggle label::before { content: ""; width: 16px; height: 16px; border: 2px solid var(--muted); border-radius: 4px; box-sizing: border-box; flex: none; }
+  .bf-toggle input:checked + label { background: var(--accent-soft); color: var(--mint-ink); border-color: var(--accent); }
+  .bf-toggle input:checked + label::before { border-color: var(--accent); background: var(--accent);
+    box-shadow: inset 0 0 0 2px var(--accent-soft); }
+  .bf-toggle input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bf-toggle span { font-weight: 500; }
+  .shop-offer .o-bf { font-weight: 600; color: var(--mint-ink); }
+  .shop-offers .offers-unknown { width: 100%; margin: 2px 0 8px; }
+  .shop-offer .o-sex { font-weight: 600; }
+  .shop-offer .o-sex.none { font-style: italic; }
   .back { justify-self: start; }
   .hero-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .92rem; color: var(--muted); }
   .hero-guides a { text-decoration: none; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 5px 12px; }
@@ -1857,6 +1885,13 @@
   var RASTIK_HAPPY = document.getElementById("rastik-tesi-sa").innerHTML;
   var RASTIK_POINTS = document.getElementById("rastik-ukazuje").innerHTML;
   var lastSig = "";
+  // Who the result is computed for, in every result: a parent who forgot to switch it sees it at once.
+  var SEX_LINE = { female: "Vypočítané pre: <strong>dievča</strong>", male: "Vypočítané pre: <strong>chlapca</strong>", unspecified: "<strong>Pohlavie neuvedené:</strong> počítame s priemerom dievčat a chlapcov" }, SEX_CHANGE = "Zmeniť";
+  function sexLine(sex) {
+    var known = sex === "female" || sex === "male";
+    return '<div class="sex-line' + (known ? "" : " unknown") + '"><span>' + SEX_LINE[known ? sex : "unspecified"] +
+      '</span><button type="button" class="sex-change">' + SEX_CHANGE + "</button></div>";
+  }
   function render() {
     $("month-field").hidden = targetSel.value !== "custom";
     var sexEl = form.querySelector('input[name="sex"]:checked');
@@ -1908,6 +1943,7 @@
       if (m && m.leads) {
         // Brands number sizes differently, so the forecast measurement leads and the size label is only a guide.
         html = '<div class="label">' + esc(r.item.name) + " · na " + esc(r.targetText) + "</div>";
+        html += sexLine(child.sex);
         html += '<div class="m-lead">' + esc(m.lead) + '</div><div class="size">' + esc(m.valueText) + "</div>";
         if (m.range) html += '<div class="m-range">' + esc(m.range) + "</div>";
         html += '<div class="m-instr"><strong>' + esc(m.instruction) + "</strong>" + (m.instructionDetail ? "<span>" + esc(m.instructionDetail) + "</span>" : "") + "</div>";
@@ -1919,6 +1955,7 @@
         notes = notes.filter(function (n) { return n !== m.duplicateNote; });
       } else {
         html = '<div class="label">Odporúčaná veľkosť · ' + esc(r.item.name) + " · na " + esc(r.targetText) + "</div>";
+        html += sexLine(child.sex);
         html += '<div class="size">' + esc(r.primary) + "</div>";
         if (r.alternatives.length) html += '<div class="alts">alebo ' + chips(r.alternatives) + "</div>";
         if (m) html += '<div class="m-instr"><strong>' + esc(m.summary) + "</strong><span>" + esc(m.instruction) + "</span></div>";
@@ -1936,6 +1973,12 @@
       var pend = pendingSample();
       if (!pend.length) html = html.replace(/<div class="size">(.*?)<\/div>/, '<div class="rastik-row"><div class="size">$1</div><div class="rastik-mini">' + RASTIK_HAPPY + "</div></div>");
       result.innerHTML = html;
+      var sexChange = result.querySelector(".sex-change");
+      if (sexChange) sexChange.addEventListener("click", function () {
+        var el = form.querySelector('input[name="sex"]:checked') || $("sex-f");
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        el.focus({ preventScroll: true });
+      });
       if (pend.length) {
         var warn = document.createElement("div");
         warn.className = "result-warn rastik-row";
@@ -1955,7 +1998,7 @@
       }
       renderFeedback(child, itemSel.value, r);
       if (touched && !pend.length) track("calc_result", { item: itemSel.value, lang: LANG }, itemSel.value);
-      renderOffers(itemSel.value, r, pend.length > 0);
+      renderOffers(itemSel.value, r, pend.length > 0, child.sex);
     } catch (e) {
       if (!(e instanceof G.SizingError)) throw e;
       setInvalid(e.field);
@@ -2009,7 +2052,192 @@
     if (p && p.catch) p.catch(function () { /* autoplay refused: the controls are there */ });
   });
 
-  function renderOffers() {}
+  /*OFFERS*/
+  // Offers of partner shops in the computed size (site/feeds/build_offers.py makes /ponuky/<item>.json).
+  // With an inner length (insole) from the shop a model is matched by centimetres, otherwise by the EU number.
+  var OFFER_ITEMS = { zimna_obuv: 1, tenisky: 1, gumaky: 1, sandale: 1, papuce: 1, prve_topanky: 1, turisticka_obuv: 1 };
+  var OFFER_LINKS = { ehub: "https://ehub.cz/system/scripts/click.php?", dognet: "https://go.dognet.com/?" };
+  var offerData = {}, offerSeq = 0, offerPrefs = { sort: "fit", barefoot: false };
+  function offerSizes(label) {
+    var s = String(label).replace(/\u2013/g, "-");
+    var nums = (s.match(/\d+(?:[,.]\d)?/g) || []).map(function (x) { return parseFloat(x.replace(",", ".")); });
+    if (nums.length === 2 && /[-\/]/.test(s) && nums[1] - nums[0] > 0 && nums[1] - nums[0] <= 3) {
+      var out = []; for (var k = nums[0]; k <= nums[1]; k++) out.push(k); return out;
+    }
+    return nums.slice(0, 1);
+  }
+  function euro(x) { return x.toFixed(2).replace(".", ",") + " €"; }
+  function offerShop(d, id) {
+    // only shops described in the same file, on a plain host, with the network's own link
+    var sh = d.shops && d.shops[id];
+    if (!sh || !/^[a-z0-9.-]+$/.test(sh.host) || !/^[a-z0-9.-]+$/.test(sh.img) || !OFFER_LINKS[sh.net] ||
+        String(sh.link).indexOf(OFFER_LINKS[sh.net]) !== 0) return null;
+    return sh;
+  }
+  function offerHref(sh, path, itemId) {
+    var url = "https://" + sh.host + path;
+    return sh.net === "dognet" ?
+      sh.link + encodeURIComponent(url) + "&d1=" + encodeURIComponent(itemId) :
+      sh.link + "&data1=" + encodeURIComponent(itemId) + "&desturl=" + encodeURIComponent(url);
+  }
+  function offerPick(p, need, eu) {
+    var best = null;
+    p.v.forEach(function (v) {
+      if (v[3]) {
+        // insole at least as long as needed, at most 1 cm more (more room than that makes the child trip)
+        if (v[3] >= need && v[3] <= need + 10 && (!best || !best.ins || v[3] < best.v[3])) best = { v: v, ins: true };
+      } else if (!best && offerSizes(v[0]).indexOf(eu) >= 0) best = { v: v, ins: false };
+    });
+    return best;
+  }
+  // Who a model is for, from the shop's own data (build_offers.py): F girls, M boys, U both, "" not given.
+  var SEX_G = { female: "F", male: "M" };
+  var G_TEXT = { F: "dievčenské", M: "chlapčenské", U: "unisex", "": "pohlavie neuvedené" };
+  function plural(n, one, few, many) { return n === 1 ? one : n > 1 && n < 5 ? few : many; }
+  // Stock of a size (build_offers.py): 0 in stock, N > 0 delivered in N days, -1 the shop does not say.
+  // Ranked in stock, then not known, then by the delivery time: "not known" is not "not in stock".
+  function stockRank(d) { return d === 0 ? 1000 : d < 0 || typeof d !== "number" ? 500 : 400 - Math.min(d, 365); }
+  function stockText(d) {
+    if (d === 0) return "<small>skladom</small>";
+    return d > 0 ? '<small class="later">do ' + d + plural(d, " dňa", " dní", " dní") + "</small>" : "";
+  }
+  function renderOffers(itemId, r, sample, sex) {
+    if (LANG !== "sk" || sample || !OFFER_ITEMS[itemId] || !r.measure || !r.measure.innerLength) return;
+    var need = Math.round(r.measure.innerLength * 10), eu = parseFloat(String(r.primary).replace(/[^\d,.]/g, "").replace(",", "."));
+    var want = SEX_G[sex] || "", seq = ++offerSeq;
+    var load = offerData[itemId] ? Promise.resolve(offerData[itemId]) :
+      fetch("/ponuky/" + itemId + ".json").then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+        .then(function (d) { offerData[itemId] = d; return d; });
+    load.then(function (d) {
+      if (seq !== offerSeq) return;
+      var hits = [], unknown = [], shops = {};
+      d.products.forEach(function (p) {
+        var g = p.g === "F" || p.g === "M" || p.g === "U" ? p.g : "";
+        // never a model the shop marks for the other sex; one it says nothing about only on request
+        if (want && g && g !== want && g !== "U") return;
+        var sh = offerShop(d, p.s), m = sh && offerPick(p, need, eu);
+        if (!m || !/^\/[^\s"'<>]*$/.test(String(m.v[4]))) return;
+        (want && !g ? unknown : hits).push({ p: p, m: m, sh: sh, g: g });
+      });
+      if (!hits.length && !unknown.length) return;
+      // The order: the best size fit first, that is the insole closest above the length needed (models matched only by
+      // the EU number come after every model with a known insole), then in stock, then the cheapest.
+      // No shop pays for its place.
+      var fitGap = function (h) { return h.m.ins ? h.m.v[3] - need : 1e6; };
+      var order = function (a, b) { return (fitGap(a) - fitGap(b)) || (stockRank(b.m.v[2]) - stockRank(a.m.v[2])) || (a.m.v[1] - b.m.v[1]); };
+      hits.sort(order); unknown.sort(order);
+      // the shops named in the heading are those whose models are listed now (not the ones behind the button)
+      (hits.length ? hits : unknown).forEach(function (h) { shops[h.p.s] = h.sh.name; });
+      var names = Object.keys(shops).map(function (k) { return shops[k]; });
+      var who = want === "M" ? "chlapca" : want === "F" ? "dievča" : "";
+      var box = document.createElement("section");
+      box.className = "shop-offers";
+      box.setAttribute("aria-label", "Ponuky v tejto veľkosti");
+      box.innerHTML = "<h3>V tejto veľkosti" + (who ? " pre " + who : "") +
+        (names.length === 1 ? " v obchode " + esc(names[0]) : " v partnerských obchodoch") + "</h3>" +
+        '<p class="offers-sub">' + (hits.length ? hits.length + plural(hits.length, " model", " modely", " modelov") +
+          (names.length > 1 ? " z obchodov " + esc(names.join(", ")) : "") + ". " : "") +
+        (who ? "Len modely, ktoré obchod označil ako " + (want === "M" ? "chlapčenské" : "dievčenské") + " alebo unisex. " : "") +
+        "Odporúčané poradie: najprv tie, ktorých stielka je najbližšie potrebnej dĺžke, potom tie, čo sedia len podľa " +
+        "čísla EU; pri rovnako sediacich najprv tovar skladom, potom od najlacnejšieho; " +
+        "zoradiť sa dajú aj od najlacnejších. Za poradie obchody neplatia.</p>" +
+        (hits.length ? "" : '<p class="offers-empty">V tejto veľkosti obchody neuvádzajú žiadny ' +
+          (want === "M" ? "chlapčenský" : "dievčenský") + " ani unisex model.</p>") +
+        '<div class="offers-list"></div>' +
+        '<p class="offers-note">Partnerské odkazy: ak cez ne nakúpite, GearGrow dostane malú províziu, cena sa pre vás nemení. ' +
+        "Obchod a partnerská sieť pri prekliku používajú cookies. " +
+        "Ceny a dostupnosť k " + esc(d.updated.split("-").reverse().map(Number).join(". ")) + ", aktuálne sú v obchode.</p>";
+      var list = box.querySelector(".offers-list"), pool = hits.slice(), view = [], shown = 0;
+      // The parent's chosen order lives in offerPrefs, so it survives a new result. There is no stock filter on purpose:
+      // LittleShoes does not state stock, so "in stock only" would drop the whole shop although it has the goods.
+      var byPrice = function (a, b) { return (a.m.v[1] - b.m.v[1]) || (fitGap(a) - fitGap(b)); };
+      function card(h) {
+        var v = h.m.v, sh = h.sh, img = String(h.p.i || "");
+        var a = document.createElement("a");
+        a.className = "shop-offer";
+        a.href = offerHref(sh, String(v[4]), itemId);
+        a.target = "_blank";
+        a.rel = "sponsored nofollow noopener";
+        a.innerHTML = (/^\/[^\s"'<>]*$/.test(img) ? '<img src="' + esc("https://" + sh.img + img) + '" alt="" loading="lazy" width="64" height="64">' : "<span></span>") +
+          '<div><div class="o-name">' + esc(h.p.n) + '</div><div class="o-meta"><span>' + esc(sh.name) + "</span><span>veľ. " + esc(String(v[0]).replace(/^EUR\s*/, "")) + "</span>" +
+          '<span class="o-sex' + (h.g ? "" : " none") + '">' + G_TEXT[h.g] + "</span>" +
+          (h.p.f === 1 ? '<span class="o-bf">barefoot</span>' : "") +
+          (h.m.ins ? '<span class="o-fit">stielka ' + esc((v[3] / 10).toFixed(1).replace(".", ",")) + " cm ✓</span>" : "<span>podľa čísla EU</span>") +
+          "</div></div>" + '<div class="o-price">' + esc(euro(v[1])) + stockText(v[2]) + "</div>";
+        return a;
+      }
+      // the "barefoot only" switch is offered only when it would change the list: some models are barefoot, some not
+      function bfCount() { return pool.filter(function (h) { return h.p.f === 1; }).length; }
+      function bfUseful() { var n = bfCount(); return n > 0 && n < pool.length; }
+      function tools() {
+        // the order switch (and the barefoot switch) above the list, only when there is something to order
+        var bar = box.querySelector(".offers-tools");
+        if (pool.length < 2) { if (bar) bar.remove(); return; }
+        if (!bar) {
+          bar = document.createElement("div");
+          bar.className = "offers-tools";
+          list.before(bar);
+        }
+        var name = "offer-sort-" + seq;
+        bar.innerHTML = '<span class="offers-sort-t" id="' + name + '-t">Zoradiť:</span>' +
+          '<div class="sort-seg" role="radiogroup" aria-labelledby="' + name + '-t">' +
+          [["fit", "Odporúčané"], ["price", "Od najlacnejších"]].map(function (o) {
+            return '<input type="radio" name="' + name + '" id="' + name + "-" + o[0] + '" value="' + o[0] + '"' +
+              (offerPrefs.sort === o[0] ? " checked" : "") + '><label for="' + name + "-" + o[0] + '">' + o[1] + "</label>";
+          }).join("") + "</div>" +
+          (bfUseful() ? '<span class="bf-toggle"><input type="checkbox" id="' + name + '-bf"' + (offerPrefs.barefoot ? " checked" : "") +
+            '><label for="' + name + '-bf" title="Modely, ktoré obchod sám označil ako barefoot">Len barefoot <span>(' +
+            bfCount() + ")</span></label></span>" : "");
+        [].forEach.call(bar.querySelectorAll(".sort-seg input"), function (c) {
+          c.addEventListener("change", function () { if (c.checked) { offerPrefs.sort = c.value; refresh(); } });
+        });
+        var bf = bar.querySelector(".bf-toggle input");
+        if (bf) bf.addEventListener("change", function () { offerPrefs.barefoot = bf.checked; refresh(); });
+      }
+      function refresh() {
+        // the barefoot choice hides nothing when its switch is not offered (no barefoot model, or nothing but barefoot)
+        var onlyBf = offerPrefs.barefoot && pool.length >= 2 && bfUseful();
+        view = pool.filter(function (h) { return !onlyBf || h.p.f === 1; }).sort(offerPrefs.sort === "price" ? byPrice : order);
+        list.innerHTML = "";
+        shown = 0;
+        var btn = box.querySelector(".offers-more");
+        if (btn) btn.remove();
+        more();
+      }
+      function controls() {
+        var btn = box.querySelector(".offers-more"), unk = box.querySelector(".offers-unknown");
+        if (shown >= view.length) { if (btn) btn.remove(); }
+        else if (!btn) {
+          btn = document.createElement("button");
+          btn.type = "button"; btn.className = "btn ghost offers-more"; btn.textContent = "Zobraziť ďalšie";
+          btn.addEventListener("click", more);
+          list.after(btn);
+        }
+        if (unknown.length && !unk) {
+          unk = document.createElement("button");
+          unk.type = "button"; unk.className = "btn ghost offers-unknown";
+          unk.textContent = "Ukázať aj " + unknown.length + plural(unknown.length, " model, pri ktorom", " modely, pri ktorých", " modelov, pri ktorých") +
+            " obchod neuvádza pohlavie";
+          unk.addEventListener("click", function () {
+            unk.remove();
+            pool = pool.concat(unknown); unknown = [];
+            tools(); refresh();
+          });
+          (box.querySelector(".offers-more") || list).after(unk);
+        }
+      }
+      function more() {
+        view.slice(shown, shown + 5).forEach(function (h) { list.appendChild(card(h)); });
+        shown = Math.min(shown + 5, view.length);
+        controls();
+      }
+      tools();
+      refresh();
+      var disc = result.querySelector(".disclaimer");
+      result.insertBefore(box, disc || null);
+    }).catch(function () { /* no offers here (preview, offline): the result stands on its own */ });
+  }
+  /*/OFFERS*/
 
   // The example birth date is easy to overlook: keep reminding until it is changed.
   // Example values are easy to overlook (a parent may change only the birth date): remind until each is replaced.

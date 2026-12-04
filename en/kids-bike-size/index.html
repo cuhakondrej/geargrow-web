@@ -2,7 +2,7 @@
 <html lang="en" data-root="../../" data-url-sk="/velkost-detskeho-bicykla/" data-url-en="/en/kids-bike-size/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-hO4903MFGorRbIzK0hAhCATsF70IfQX6nlEyuf9x5KA=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-OhND/0tlUae1OmjaxhPkJOwLz5oVgnIlW2MNUWOQtwU=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Kids&#x27; Bike Size by Height – Chart and Calculator | GearGrow">
@@ -186,6 +186,11 @@
   .result { background: linear-gradient(180deg, var(--p-mint), var(--surface) 150px); border-top: 6px solid var(--tape); }
   .result { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 76px); display: grid; gap: 14px; }
   .result .label { color: var(--muted); font-size: .88rem; }
+  .sex-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 8px; font-size: .9rem; }
+  .sex-line strong { font-weight: 800; }
+  .sex-line.unknown { color: var(--warn); }
+  .sex-line .sex-change { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-weight: 700;
+    text-decoration: underline; cursor: pointer; }
   .size { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 9vw, 4rem); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .alts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .9rem; color: var(--muted); }
   .chip { background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -317,8 +322,31 @@
   .shop-offer .o-fit { color: var(--accent); font-weight: 700; }
   .shop-offer .o-price { font-weight: 800; white-space: nowrap; text-align: right; }
   .shop-offer .o-price small { display: block; font-weight: 600; color: var(--accent); }
+  .shop-offer .o-price small.later { color: var(--muted); }
   .shop-offers .offers-more { width: 100%; margin: 2px 0 8px; }
   .shop-offers .offers-note { margin: 6px 0 0; font-size: .76rem; color: var(--muted); }
+  .shop-offers .offers-empty { margin: 0 0 8px; font-size: .88rem; }
+  .offers-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 10px; font-size: .9rem; }
+  .offers-tools .offers-sort-t { font-weight: 600; color: var(--ink); }
+  .sort-seg { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+  .sort-seg input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+  .sort-seg label { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
+    font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .sort-seg input:checked + label { background: var(--accent-soft); color: var(--mint-ink); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sort-seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bf-toggle input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+  .bf-toggle label { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--bg); font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .bf-toggle label::before { content: ""; width: 16px; height: 16px; border: 2px solid var(--muted); border-radius: 4px; box-sizing: border-box; flex: none; }
+  .bf-toggle input:checked + label { background: var(--accent-soft); color: var(--mint-ink); border-color: var(--accent); }
+  .bf-toggle input:checked + label::before { border-color: var(--accent); background: var(--accent);
+    box-shadow: inset 0 0 0 2px var(--accent-soft); }
+  .bf-toggle input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bf-toggle span { font-weight: 500; }
+  .shop-offer .o-bf { font-weight: 600; color: var(--mint-ink); }
+  .shop-offers .offers-unknown { width: 100%; margin: 2px 0 8px; }
+  .shop-offer .o-sex { font-weight: 600; }
+  .shop-offer .o-sex.none { font-style: italic; }
   .back { justify-self: start; }
   .hero-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .92rem; color: var(--muted); }
   .hero-guides a { text-decoration: none; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 5px 12px; }
@@ -1860,6 +1888,13 @@
   var RASTIK_HAPPY = document.getElementById("rastik-tesi-sa").innerHTML;
   var RASTIK_POINTS = document.getElementById("rastik-ukazuje").innerHTML;
   var lastSig = "";
+  // Who the result is computed for, in every result: a parent who forgot to switch it sees it at once.
+  var SEX_LINE = { female: "Computed for: <strong>a girl</strong>", male: "Computed for: <strong>a boy</strong>", unspecified: "<strong>Sex not given:</strong> we use the average of girls and boys" }, SEX_CHANGE = "Change";
+  function sexLine(sex) {
+    var known = sex === "female" || sex === "male";
+    return '<div class="sex-line' + (known ? "" : " unknown") + '"><span>' + SEX_LINE[known ? sex : "unspecified"] +
+      '</span><button type="button" class="sex-change">' + SEX_CHANGE + "</button></div>";
+  }
   function render() {
     $("month-field").hidden = targetSel.value !== "custom";
     var sexEl = form.querySelector('input[name="sex"]:checked');
@@ -1911,6 +1946,7 @@
       if (m && m.leads) {
         // Brands number sizes differently, so the forecast measurement leads and the size label is only a guide.
         html = '<div class="label">' + esc(r.item.name) + " · for " + esc(r.targetText) + "</div>";
+        html += sexLine(child.sex);
         html += '<div class="m-lead">' + esc(m.lead) + '</div><div class="size">' + esc(m.valueText) + "</div>";
         if (m.range) html += '<div class="m-range">' + esc(m.range) + "</div>";
         html += '<div class="m-instr"><strong>' + esc(m.instruction) + "</strong>" + (m.instructionDetail ? "<span>" + esc(m.instructionDetail) + "</span>" : "") + "</div>";
@@ -1922,6 +1958,7 @@
         notes = notes.filter(function (n) { return n !== m.duplicateNote; });
       } else {
         html = '<div class="label">Recommended size · ' + esc(r.item.name) + " · for " + esc(r.targetText) + "</div>";
+        html += sexLine(child.sex);
         html += '<div class="size">' + esc(r.primary) + "</div>";
         if (r.alternatives.length) html += '<div class="alts">or ' + chips(r.alternatives) + "</div>";
         if (m) html += '<div class="m-instr"><strong>' + esc(m.summary) + "</strong><span>" + esc(m.instruction) + "</span></div>";
@@ -1939,6 +1976,12 @@
       var pend = pendingSample();
       if (!pend.length) html = html.replace(/<div class="size">(.*?)<\/div>/, '<div class="rastik-row"><div class="size">$1</div><div class="rastik-mini">' + RASTIK_HAPPY + "</div></div>");
       result.innerHTML = html;
+      var sexChange = result.querySelector(".sex-change");
+      if (sexChange) sexChange.addEventListener("click", function () {
+        var el = form.querySelector('input[name="sex"]:checked') || $("sex-f");
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        el.focus({ preventScroll: true });
+      });
       if (pend.length) {
         var warn = document.createElement("div");
         warn.className = "result-warn rastik-row";
@@ -1958,7 +2001,7 @@
       }
       renderFeedback(child, itemSel.value, r);
       if (touched && !pend.length) track("calc_result", { item: itemSel.value, lang: LANG }, itemSel.value);
-      renderOffers(itemSel.value, r, pend.length > 0);
+      renderOffers(itemSel.value, r, pend.length > 0, child.sex);
     } catch (e) {
       if (!(e instanceof G.SizingError)) throw e;
       setInvalid(e.field);
