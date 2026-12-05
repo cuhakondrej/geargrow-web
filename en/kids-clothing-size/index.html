@@ -13,6 +13,7 @@
 <link rel="canonical" href="https://geargrow.sk/en/kids-clothing-size/">
 <link rel="alternate" hreflang="sk" href="https://geargrow.sk/velkost-detskeho-oblecenia/">
 <link rel="alternate" hreflang="en" href="https://geargrow.sk/en/kids-clothing-size/">
+<link rel="alternate" hreflang="cs" href="https://geargrow.cz/velikost-detskeho-obleceni/">
 <link rel="alternate" hreflang="x-default" href="https://geargrow.sk/velkost-detskeho-oblecenia/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
@@ -164,7 +165,7 @@
   .field.full { grid-column: 1 / -1; }
   input, select { font: inherit; font-size: 16px; width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
     background: var(--bg); color: var(--ink); appearance: none; -webkit-appearance: none; }
-  select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  select { overflow: hidden; text-overflow: ellipsis; /* WebKit: a long option must not widen the page */ background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
     background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
   input:focus, select:focus { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }
   input.check:not([aria-invalid="true"]) { border-color: var(--warn); }
