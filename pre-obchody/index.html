@@ -277,6 +277,8 @@
     background: var(--p-mint); border-radius: 999px; padding: 4px 10px; }
   .price-card:nth-child(2) .price-tag { background: var(--p-peach); color: var(--peach-ink); }
   .price-card:nth-child(3) .price-tag { background: var(--p-butter); color: var(--butter-ink); }
+  .price-card h3 .price { font-size: 1.9rem; font-weight: 800; color: var(--band-ink); letter-spacing: -0.02em; }
+  .price-list { margin: 0; padding-left: 1.1em; color: var(--band-muted); display: grid; gap: 3px; }
   .price-card p.pilot { color: var(--ink); background: var(--p-mint); border-radius: 10px; padding: 8px 10px; font-size: .92rem; }
   .pricing-note { margin-top: 14px; color: var(--band-muted); max-width: 80ch; }
   .contact { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -559,32 +561,51 @@
         </div>
       </div>
 
-      <h2 class="pricing-title">Možnosti spolupráce</h2>
+      <h2 class="pricing-title" id="cennik">Cenník veľkostného poradcu</h2>
       <div class="pricing">
         <div class="price-card">
-          <span class="price-tag">Mesačný paušál</span>
-          <h3>Veľkostný poradca na vašom e-shope</h3>
-          <p>Pevná mesačná suma podľa veľkosti e-shopu (počet produktov a návštevnosť). Cenník vám pošleme.</p>
-          <p class="pilot"><strong>Pilot:</strong> prvé 3 mesiace zadarmo.</p>
+          <span class="price-tag">Malý e-shop</span>
+          <h3><span class="price">29&nbsp;€</span> mesačne</h3>
+          <ul class="price-list">
+            <li>do 500 produktov</li>
+            <li>do 1&nbsp;000 výpočtov mesačne</li>
+            <li>tabuľky veľkostí do 5 značiek nastavíme za vás</li>
+          </ul>
+          <p class="pilot">E-shop v porovnávači GearGrow: <strong>23&nbsp;€ mesačne</strong></p>
         </div>
         <div class="price-card">
-          <span class="price-tag">Provízia len z predaja</span>
-          <h3>Ponuky v porovnávači GearGrow</h3>
-          <p>Platíte len vtedy, keď rodič od nás príde a u vás nakúpi, cez eHUB, Dognet alebo priamo. Ak už v niektorej sieti máte
-            kampaň, stačí nás v nej schváliť.</p>
+          <span class="price-tag">Stredný e-shop</span>
+          <h3><span class="price">49&nbsp;€</span> mesačne</h3>
+          <ul class="price-list">
+            <li>500 až 3&nbsp;000 produktov</li>
+            <li>do 5&nbsp;000 výpočtov mesačne</li>
+            <li>tabuľky veľkostí do 20 značiek nastavíme za vás</li>
+          </ul>
+          <p class="pilot">E-shop v porovnávači GearGrow: <strong>39&nbsp;€ mesačne</strong></p>
         </div>
         <div class="price-card">
-          <span class="price-tag">Kombinácia</span>
-          <h3>Oboje naraz</h3>
-          <p>Paušál za poradcu a provízia z porovnávača.</p>
-          <p class="pilot"><strong>Pilot:</strong> prvé 3 mesiace poradcu zadarmo.</p>
+          <span class="price-tag">Veľký e-shop</span>
+          <h3><span class="price">99&nbsp;€</span> mesačne</h3>
+          <ul class="price-list">
+            <li>nad 3&nbsp;000 produktov</li>
+            <li>do 20&nbsp;000 výpočtov mesačne</li>
+            <li>tabuľky veľkostí všetkých značiek nastavíme za vás</li>
+          </ul>
+          <p class="pilot">E-shop v porovnávači GearGrow: <strong>79&nbsp;€ mesačne</strong></p>
         </div>
       </div>
+      <p class="pricing-note">Produkty počítame bez veľkostí: model topánok v desiatich veľkostiach je jeden produkt. Pri ročnej
+        platbe máte 2 mesiace zadarmo (290&nbsp;€, 490&nbsp;€ alebo 990&nbsp;€ ročne, v porovnávači 230&nbsp;€, 390&nbsp;€ alebo 790&nbsp;€). Keď výpočty
+        prekročia limit dva mesiace po sebe, ponúkneme vám vyššiu úroveň. Nič sa automaticky nedoúčtuje.</p>
+      <p class="pricing-note"><strong>Ponuky v porovnávači GearGrow:</strong> platíte len províziu, keď rodič od nás príde a u vás
+        nakúpi, cez eHUB, Dognet alebo priamo. Ak už v niektorej sieti máte kampaň, stačí nás v nej schváliť. E-shopy
+        v porovnávači majú veľkostného poradcu o 20 % lacnejšie.</p>
       <p class="pricing-note"><strong>Pilot:</strong> hľadáme 5 e-shopov. Prvé 3 mesiace sú zadarmo, inštaláciu urobíme za vás a po
         pilote sa nič automaticky neplatí. Prínos si overíte na vlastných číslach ešte pred prvou platbou.</p>
-      <p class="pricing-note"><strong>Napojenie:</strong> jeden riadok kódu pri produkte. Pre porovnávač stačí produktový XML feed vo
-        formáte Heureka alebo Google, ktorý už pravdepodobne posielate porovnávačom cien. Žiadne skryté poplatky, všetky podmienky
-        dostanete vopred písomne.</p>
+      <p class="pricing-note"><strong>Napojenie:</strong> jeden riadok kódu pri produkte. Poradca pri každom výpočte pošle na náš
+        server len anonymné počítadlo s kľúčom vášho obchodu, nič o dieťati ani o zákazníkovi; podľa neho určujeme úroveň.
+        Pre porovnávač stačí produktový XML feed vo formáte Heureka alebo Google, ktorý už pravdepodobne posielate
+        porovnávačom cien. Žiadne skryté poplatky, všetky podmienky dostanete vopred písomne.</p>
 
       <h2 class="pricing-title" id="kontakt">Kontakt</h2>
       <div class="contact" id="contact" data-email="info@geargrow.sk" data-subject="Spolupráca s GearGrow"
