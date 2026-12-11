@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="sk" data-root="../" data-url-sk="/dlzka-detskych-beziek/" data-url-en="/en/kids-cross-country-ski-length/">
+<html lang="sk" data-root="../" data-url-sk="/dlzka-detskych-beziek/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EY96SGKG5xXe5La/cObg7hmE7DPE1LGF7tSHZ89RLX4=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-l3JQWAMfjRbMmilprokfoE7xleUn0QLhB6kgJv2CkSI=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is https://api.geargrow.sk; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ekNaKgZMl8aFdYRTYnTYOq12aMYewJlqzsPG6cfaPVg=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-3jOwIhBcIENvVKN29uyjfO4sPyJeAVMdhCteVagdG48=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is https://api.geargrow.sk; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Aké dlhé bežky pre dieťa? Tabuľka dĺžky podľa výšky | GearGrow">
@@ -12,7 +12,6 @@
 <meta property="og:url" content="https://geargrow.sk/dlzka-detskych-beziek/">
 <link rel="canonical" href="https://geargrow.sk/dlzka-detskych-beziek/">
 <link rel="alternate" hreflang="sk" href="https://geargrow.sk/dlzka-detskych-beziek/">
-<link rel="alternate" hreflang="en" href="https://geargrow.sk/en/kids-cross-country-ski-length/">
 <link rel="alternate" hreflang="cs" href="https://geargrow.cz/delka-detskych-bezek/">
 <link rel="alternate" hreflang="x-default" href="https://geargrow.sk/dlzka-detskych-beziek/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -40,6 +39,8 @@
 (function () {
   var html = document.documentElement, cur = html.lang || "sk";
   if (location.protocol === "file:") return;
+  // The section for e-shops moved to its own page; old links to #pre-obchody (e-mails, posts) still land there.
+  if (location.hash === "#pre-obchody" && !/\/pre-obchody\/$/.test(location.pathname)) { location.replace("/pre-obchody/"); return; }
   var choice = null;
   try { choice = localStorage.getItem("gg-lang"); } catch (e) { /* storage blocked */ }
   var url = (choice === "sk" || choice === "en") && choice !== cur && html.getAttribute("data-url-" + choice);
@@ -280,6 +281,30 @@
   .price-card p.pilot { color: var(--ink); background: var(--p-mint); border-radius: 10px; padding: 8px 10px; font-size: .92rem; }
   .pricing-note { margin-top: 14px; color: var(--band-muted); max-width: 80ch; }
   .contact { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  section.partners h1 { font-size: clamp(1.6rem, 4.2vw, 2.5rem); }
+  section.partners .section-head p.lead { font-size: 1.08rem; }
+  section.partners h2.pricing-title { font-size: 1.35rem; }
+  .offers.after-table { margin-top: 22px; }
+  .situations-wrap { overflow-x: auto; margin-top: 4px; }
+  table.situations { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+  table.situations th, table.situations td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 10%, transparent); }
+  table.situations tr:last-child th, table.situations tr:last-child td { border-bottom: 0; }
+  table.situations thead th { font-family: var(--font-display); font-size: 1.05rem; background: var(--p-mint); color: var(--ink); }
+  table.situations thead th:last-child { background: var(--p-peach); }
+  table.situations tbody th { width: 22%; color: var(--band-muted); font-weight: 700; font-size: .92rem; }
+  table.situations td { color: var(--band-ink); }
+  @media (max-width: 640px) {   /* phones: one block per row, each cell names its situation */
+    table.situations { min-width: 0; }
+    table.situations thead { display: none; }
+    table.situations tbody, table.situations tr, table.situations th, table.situations td { display: block; width: auto; }
+    table.situations tbody th { width: auto; padding-bottom: 2px; border-bottom: 0; color: var(--band-ink); font-size: 1rem; }
+    table.situations td { border-bottom: 0; padding-top: 6px; margin: 0 14px 8px; border-left: 4px solid var(--p-mint); padding-left: 10px; }
+    table.situations td + td { border-left-color: var(--p-peach); }
+    table.situations tr { border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 10%, transparent); padding-bottom: 6px; }
+    table.situations tr:last-child { border-bottom: 0; }
+    table.situations td::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .04em; color: var(--band-muted); }
+  }
   .contact code { font: 700 1rem var(--font-body); background: var(--surface); padding: 8px 12px; border-radius: 10px; user-select: all; color: var(--band-ink); }
   section.partners .btn { background: var(--tape); color: var(--tape-ink); }
   section.partners .btn.ghost { background: var(--surface); color: var(--band-ink); border-color: color-mix(in srgb, var(--band-ink) 30%, transparent); }
@@ -463,7 +488,7 @@
   </div>
 </dialog>
 
-<div class="lang-offer" id="lang-offer" lang="en" hidden data-nosnippet><span>This page is also available in English.</span> <a href="/en/kids-cross-country-ski-length/" hreflang="en">English version</a><button type="button" aria-label="Close">×</button></div>
+
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="GearGrow – na začiatok">
@@ -479,9 +504,9 @@
       <a href="#navody">Návody</a>
       <a href="/#ako-to-funguje">Ako to funguje</a>
       <!--VLOG--><!--/VLOG-->
-      <a href="/#pre-obchody" class="cta">Pre obchody</a>
+      <a href="/pre-obchody/" class="cta">Pre obchody</a>
     </nav>
-    <span class="lang" role="group" aria-label="Jazyk / Language"><a href="/dlzka-detskych-beziek/" hreflang="sk" lang="sk" aria-label="Slovenčina" title="Slovenčina" aria-current="true"><svg viewBox="0 0 900 600" aria-hidden="true"><rect width="900" height="600" fill="#ee1c25"/><rect width="900" height="400" fill="#0b4ea2"/><rect width="900" height="200" fill="#fff"/><path d="M160 120H410V300Q410 450 285 500Q160 450 160 300Z" fill="#ee1c25" stroke="#fff" stroke-width="18"/><path d="M272 160h26v240h-26zM225 200h120v24H225zM205 258h160v26H205z" fill="#fff"/><path d="M172 405Q215 360 250 395Q285 342 320 395Q355 360 398 405Q378 462 285 494Q192 462 172 405Z" fill="#0b4ea2"/></svg></a><a href="/en/kids-cross-country-ski-length/" hreflang="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="gb-s"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="gb-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#gb-s)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#gb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span>
+    
   </div>
 </header>
 
@@ -762,7 +787,6 @@
     </div>
   </section>
 
-  
 
   <div class="wrap">
     <footer>
@@ -777,6 +801,8 @@
         <a href="https://geargrow.sk/velkost-detskej-prilby/#navod">Veľkosť detskej prilby</a>
         <a href="https://geargrow.sk/velkost-detskej-obuvi/#navod">Veľkosť detskej obuvi</a>
         <a href="https://geargrow.sk/velkost-detskeho-oblecenia/#navod">Veľkosti detského oblečenia</a></p>
+      <p class="guides-foot"><span>Pre e-shopy:</span>
+        <a href="https://geargrow.sk/pre-obchody/">Veľkostný poradca a porovnávač pre obchody</a></p>
       <p id="privacy-foot">Bez vášho súhlasu sa nič neukladá ani neodosiela, všetky výpočty prebiehajú vo vašom zariadení. Výnimkou sú e-mailové pripomienky veľkosti obuvi a oblečenia, ak si ich zapnete a prihlásenie potvrdíte v e-maile. Prevádzkovateľ (správca údajov): Ondrej Čuhák, info@geargrow.sk. Vtedy uložíme: e-mail, čas a znenie súhlasu, prezývku dieťaťa (ak ju zadáte), mesiac a rok narodenia, pohlavie, pri obuvi poslednú dĺžku chodidla, pri oblečení poslednú výšku (vždy s dátumom merania), sledované veci, z nich vypočítanú veľkosť (pri obuvi dĺžku stielky) a dátum ďalšej pripomienky a záznam o odoslaných e-mailoch (druh a dátum). Hrudník a pás, ak ich zadáte, použijeme len na výpočet veľkosti a neukladáme. Presný dátum narodenia neukladáme. Keď cez odkaz z e-mailu uložíte nové meranie, zapíšeme aj štatistický záznam bez e-mailu, prezývky a akejkoľvek väzby na dieťa (druh merania, pohlavie, vek v mesiacoch, odhad kalkulačky a nameraná hodnota, počet dní od predošlého merania a mesiac); slúži len na kontrolu presnosti kalkulačky a po odhlásení ostáva. Údaje sú v databáze Cloudflare v EÚ, e-maily posiela Brevo. Brevo pri e-mailoch anonymne počíta otvorenia a kliknutia (bez priradenia k vašej adrese), odkazy v e-mailoch preto vedú cez jeho server. Odkazom „Odhlásiť“ v každom e-maile sa všetko hneď zmaže; ponecháme len nečitateľný odtlačok (hash) adresy, aby sme bez nového potvrdenia nič neposlali. Nepotvrdené prihlásenie zmažeme po 7 dňoch. Návštevnosť stránky meriame anonymne a bez cookies (Cloudflare Web Analytics).</p><p class="events-note">Výnimka: anonymne počítame, koľkokrát sa použije kalkulačka a zdieľanie veľkostí (cez Umami, bez cookies). Odosiela sa len názov udalosti, jazyk a druh vybranej veci, nikdy údaje o dieťati.</p>
       <div class="src">
         <span>Zdroje:</span>
@@ -1737,7 +1763,6 @@
 (function () {
   "use strict";
   // Contact for shops; when empty, a note without an address is shown.
-  var CONTACT_EMAIL = "info@geargrow.sk";
   var LANG = document.documentElement.lang === "en" ? "en" : "sk";
   // A language picked with the flags is remembered, so the automatic choice on the next visit respects it.
   document.addEventListener("click", function (ev) {
@@ -2360,22 +2385,6 @@
   form.addEventListener("change", onEdit);
   form.addEventListener("submit", function (ev) { ev.preventDefault(); });
   render();
-
-  // --- contact for partners -----------------------------------------------------
-  var contact = $("contact");
-  if (!contact) { /* guide pages have no partner section */ } else if (CONTACT_EMAIL) {
-    contact.innerHTML = '<code id="mail">' + esc(CONTACT_EMAIL) + '</code>' +
-      '<a class="btn" href="mailto:' + esc(CONTACT_EMAIL) + '?subject=' + encodeURIComponent("Spolupráca s GearGrow") + '">Napíšte nám</a>' +
-      '<button type="button" class="btn ghost" id="copy">Kopírovať adresu</button>';
-    $("copy").addEventListener("click", function () {
-      var btn = this;
-      var done = function () { btn.textContent = "Skopírované"; setTimeout(function () { btn.textContent = "Kopírovať adresu"; }, 1800); };
-      var fallback = function () { var r = document.createRange(); r.selectNodeContents($("mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(CONTACT_EMAIL).then(done, fallback); else fallback();
-    });
-  } else {
-    contact.innerHTML = '<p style="color:var(--band-muted)">Kontaktnú adresu pre obchody čoskoro doplníme.</p>';
-  }
 
   // --- opening notice -----------------------------------------------------------
   // Shown on the first visit and again after a switch of language, not on every page: the browser remembers
