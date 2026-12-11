@@ -288,6 +288,27 @@
   .legal-text h2 { font-size: 1.2rem; margin-top: 14px; }
   .legal-text p, .legal-text ul { margin: 0; }
   .legal-text ul { padding-left: 1.2em; display: grid; gap: 4px; }
+  .platforms { color: var(--band-muted); font-size: .95rem; margin: 10px 0 0; }
+  .pilot-box { margin: 30px 0 0; padding: 18px 20px; border-radius: var(--radius); background: var(--p-mint); color: var(--ink); display: grid; gap: 8px; }
+  .pilot-box h2 { font-size: 1.3rem; }
+  .pilot-box p, .pilot-box .platforms { margin: 0; color: var(--ink); }
+  .pricing .price-card { display: flex; flex-direction: column; }
+  .pricing .price-card > .price-tag { align-self: flex-start; }
+  .price-card .plan-btn { margin-top: auto; align-self: flex-start; }
+  .lead-box { margin-top: 30px; padding: 22px; border-radius: var(--radius); background: var(--surface); display: grid; gap: 10px; max-width: 760px; }
+  .lead-box h2 { font-size: 1.35rem; }
+  .lead-box p { margin: 0; color: var(--band-muted); }
+  .lead-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; align-items: end; }
+  .lead-form label { display: grid; gap: 4px; font-weight: 700; font-size: .92rem; color: var(--band-ink); }
+  .lead-form input { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-height: 44px; }
+  .lead-form .btn, .lead-form .lead-ts, .lead-form .lead-status, .lead-form .lead-plan { grid-column: 1 / -1; }
+  .lead-form .btn { justify-self: start; }
+  .lead-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lead-form .lead-plan { margin: 0; font-weight: 700; color: var(--accent); }
+  .lead-status { margin: 0; min-height: 1.2em; font-weight: 600; color: var(--accent); }
+  .lead-status.bad { color: var(--warn); }
+  .lead-small { font-size: .88rem; }
+  @media (max-width: 640px) { .lead-form { grid-template-columns: minmax(0, 1fr); } }
   section.partners h1 { font-size: clamp(1.6rem, 4.2vw, 2.5rem); }
   section.partners .section-head p.lead { font-size: 1.08rem; }
   section.partners h2.pricing-title { font-size: 1.35rem; }

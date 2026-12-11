@@ -2,7 +2,7 @@
 <html lang="sk" data-root="../" data-url-sk="/pre-obchody/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ekNaKgZMl8aFdYRTYnTYOq12aMYewJlqzsPG6cfaPVg=' 'sha256-jpeeOxmlGjzi1U/nLxbSmRf4MFKg/4RZQykOqYV39ug=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ekNaKgZMl8aFdYRTYnTYOq12aMYewJlqzsPG6cfaPVg=' 'sha256-LvnBRtEKg2WkRn/vK1y9heUeF1PdrRkiacR8jKhE0i8=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://api.geargrow.sk; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="GearGrow pre e-shopy – viac objednávok detskej obuvi a oblečenia aj mimo sezóny">
@@ -287,6 +287,27 @@
   .legal-text h2 { font-size: 1.2rem; margin-top: 14px; }
   .legal-text p, .legal-text ul { margin: 0; }
   .legal-text ul { padding-left: 1.2em; display: grid; gap: 4px; }
+  .platforms { color: var(--band-muted); font-size: .95rem; margin: 10px 0 0; }
+  .pilot-box { margin: 30px 0 0; padding: 18px 20px; border-radius: var(--radius); background: var(--p-mint); color: var(--ink); display: grid; gap: 8px; }
+  .pilot-box h2 { font-size: 1.3rem; }
+  .pilot-box p, .pilot-box .platforms { margin: 0; color: var(--ink); }
+  .pricing .price-card { display: flex; flex-direction: column; }
+  .pricing .price-card > .price-tag { align-self: flex-start; }
+  .price-card .plan-btn { margin-top: auto; align-self: flex-start; }
+  .lead-box { margin-top: 30px; padding: 22px; border-radius: var(--radius); background: var(--surface); display: grid; gap: 10px; max-width: 760px; }
+  .lead-box h2 { font-size: 1.35rem; }
+  .lead-box p { margin: 0; color: var(--band-muted); }
+  .lead-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; align-items: end; }
+  .lead-form label { display: grid; gap: 4px; font-weight: 700; font-size: .92rem; color: var(--band-ink); }
+  .lead-form input { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-height: 44px; }
+  .lead-form .btn, .lead-form .lead-ts, .lead-form .lead-status, .lead-form .lead-plan { grid-column: 1 / -1; }
+  .lead-form .btn { justify-self: start; }
+  .lead-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lead-form .lead-plan { margin: 0; font-weight: 700; color: var(--accent); }
+  .lead-status { margin: 0; min-height: 1.2em; font-weight: 600; color: var(--accent); }
+  .lead-status.bad { color: var(--warn); }
+  .lead-small { font-size: .88rem; }
+  @media (max-width: 640px) { .lead-form { grid-template-columns: minmax(0, 1fr); } }
   section.partners h1 { font-size: clamp(1.6rem, 4.2vw, 2.5rem); }
   section.partners .section-head p.lead { font-size: 1.08rem; }
   section.partners h2.pricing-title { font-size: 1.35rem; }
@@ -512,7 +533,8 @@
           Rovnaký výpočet beží v <a href="/">bezplatnej kalkulačke na geargrow.sk</a>.</p>
       </div>
       <p class="demo-row contact"><a class="btn" href="/pre-obchody/ukazka/">Vyskúšať ukážku na produkte →</a>
-        <a class="btn ghost" href="#kontakt">Napíšte nám</a></p>
+        <a class="btn ghost" href="#kontakt">Chcem ukážku pre môj e-shop</a></p>
+      <p class="platforms">Funguje na Shoptet, WooCommerce, PrestaShop, Upgates aj na e-shopoch na mieru.</p>
 
       <h2 class="pricing-title">Dve situácie nákupu</h2>
       <div class="situations-wrap">
@@ -545,9 +567,10 @@
         </div>
         <div class="offer">
           <h3>Ako to zmeriate</h3>
-          <p>Poradca pri každom výpočte vyšle udalosť <code>geargrow:result</code>. Cez Google Tag Manager ju pošlete do Google
-            Analytics 4 a uvidíte, koľko rodičov si veľkosť vypočítalo a koľko z nich objednalo. Prvé čísla budete mať za 30 až
-            60 dní podľa návštevnosti, bez tabuliek z účtovníctva.</p>
+          <p>Poradca pri každom výpočte zaznamená udalosť <code>geargrow_result</code>. Udalosť sa automaticky posiela do vášho
+            Google Analytics 4 (ak používate GTM, napojenie nastavíme v cene za vás). Uvidíte, koľko rodičov si veľkosť
+            vypočítalo a koľko z nich objednalo. Prvé čísla budete mať za 30 až 60 dní podľa návštevnosti, bez tabuliek
+            z účtovníctva.</p>
         </div>
       </div>
 
@@ -567,56 +590,76 @@
         </div>
       </div>
 
+      <div class="pilot-box">
+        <h2>60 dní zadarmo na skúšku</h2>
+        <p>Pilot pre prvých 5 e-shopov je na 60 dní zadarmo vrátane nasadenia – výmenou za prístup k číslam z GA4 a krátku
+          referenciu s logom, ak poradca prinesie výsledky. Po pilote sa nič automaticky neplatí.</p>
+        <p class="platforms"><strong>Napojenie:</strong> jeden riadok kódu pri produkte, vloženie urobíme za vás. Funguje na
+          Shoptet, WooCommerce, PrestaShop, Upgates aj na e-shopoch na mieru. Poradca pri každom výpočte pošle na náš server len
+          anonymné počítadlo s kľúčom vášho obchodu, nič o dieťati ani o zákazníkovi; podľa neho určujeme úroveň.</p>
+      </div>
+
       <h2 class="pricing-title" id="cennik">Cenník veľkostného poradcu</h2>
       <div class="pricing">
         <div class="price-card">
           <span class="price-tag">Malý e-shop</span>
-          <h3><span class="price">29&nbsp;€</span> mesačne</h3>
+          <h3><span class="price">49&nbsp;€</span> mesačne</h3>
           <ul class="price-list">
             <li>do 500 produktov</li>
             <li>do 1&nbsp;000 výpočtov mesačne</li>
-            <li>tabuľky veľkostí do 5 značiek nastavíme za vás</li>
+            <li>tabuľky veľkostí až 3 značiek nastavíme za vás</li>
+            <li>nasadenie zadarmo</li>
           </ul>
-          <p class="pilot">E-shop v porovnávači GearGrow: <strong>23&nbsp;€ mesačne</strong></p>
+          <p class="pilot">E-shop v porovnávači GearGrow: <strong>39&nbsp;€ mesačne</strong></p>
+          <a class="btn plan-btn" href="#kontakt" data-plan="maly">Chcem ukážku pre môj e-shop</a>
         </div>
         <div class="price-card">
           <span class="price-tag">Stredný e-shop</span>
-          <h3><span class="price">49&nbsp;€</span> mesačne</h3>
+          <h3><span class="price">99&nbsp;€</span> mesačne</h3>
           <ul class="price-list">
             <li>500 až 3&nbsp;000 produktov</li>
             <li>do 5&nbsp;000 výpočtov mesačne</li>
-            <li>tabuľky veľkostí do 20 značiek nastavíme za vás</li>
+            <li>tabuľky veľkostí až 20 značiek nastavíme za vás</li>
+            <li>nasadenie zadarmo</li>
           </ul>
-          <p class="pilot">E-shop v porovnávači GearGrow: <strong>39&nbsp;€ mesačne</strong></p>
+          <p class="pilot">E-shop v porovnávači GearGrow: <strong>79&nbsp;€ mesačne</strong></p>
+          <a class="btn plan-btn" href="#kontakt" data-plan="stredny">Chcem ukážku pre môj e-shop</a>
         </div>
         <div class="price-card">
           <span class="price-tag">Veľký e-shop</span>
-          <h3><span class="price">99&nbsp;€</span> mesačne</h3>
+          <h3><span class="price">189&nbsp;€</span> mesačne</h3>
           <ul class="price-list">
             <li>nad 3&nbsp;000 produktov</li>
             <li>do 20&nbsp;000 výpočtov mesačne</li>
             <li>tabuľky veľkostí všetkých značiek nastavíme za vás</li>
+            <li>nasadenie zadarmo pri ročnej platbe, pri mesačnej 199&nbsp;€</li>
           </ul>
-          <p class="pilot">E-shop v porovnávači GearGrow: <strong>79&nbsp;€ mesačne</strong></p>
+          <p class="pilot">E-shop v porovnávači GearGrow: <strong>149&nbsp;€ mesačne</strong></p>
+          <a class="btn plan-btn" href="#kontakt" data-plan="velky">Chcem ukážku pre môj e-shop</a>
         </div>
       </div>
-      <p class="pricing-note">Produkty počítame bez veľkostí: model topánok v desiatich veľkostiach je jeden produkt. Pri ročnej
-        platbe máte 2 mesiace zadarmo (290&nbsp;€, 490&nbsp;€ alebo 990&nbsp;€ ročne, v porovnávači 230&nbsp;€, 390&nbsp;€ alebo 790&nbsp;€). Keď výpočty
-        prekročia limit dva mesiace po sebe, ponúkneme vám vyššiu úroveň. Nič sa automaticky nedoúčtuje.</p>
-      <p class="pricing-note"><strong>Ponuky v porovnávači GearGrow:</strong> platíte len províziu, keď rodič od nás príde a u vás
-        nakúpi, cez eHUB, Dognet alebo priamo. Ak už v niektorej sieti máte kampaň, stačí nás v nej schváliť. E-shopy
-        v porovnávači majú veľkostného poradcu o 20 % lacnejšie.</p>
-      <p class="pricing-note"><strong>Pilot:</strong> hľadáme 5 e-shopov. Prvé 3 mesiace sú zadarmo, inštaláciu urobíme za vás a po
-        pilote sa nič automaticky neplatí. Prínos si overíte na vlastných číslach ešte pred prvou platbou.</p>
-      <p class="pricing-note"><strong>Napojenie:</strong> jeden riadok kódu pri produkte. Poradca pri každom výpočte pošle na náš
-        server len anonymné počítadlo s kľúčom vášho obchodu, nič o dieťati ani o zákazníkovi; podľa neho určujeme úroveň.
-        Pre porovnávač stačí produktový XML feed vo formáte Heureka alebo Google, ktorý už pravdepodobne posielate
-        porovnávačom cien. Žiadne skryté poplatky, všetky podmienky dostanete vopred písomne.</p>
+      <p class="pricing-note">Produkty počítame bez veľkostí: model topánok v desiatich veľkostiach je jeden produkt. Ročne máte
+        2 mesiace zadarmo (490&nbsp;€, 990&nbsp;€ alebo 1&nbsp;890&nbsp;€; v porovnávači 390&nbsp;€, 790&nbsp;€ alebo 1&nbsp;490&nbsp;€).
+        Keď výpočty prekročia limit dva mesiace po sebe, ponúkneme vyššiu úroveň, nič sa automaticky nedoúčtuje. Ponuky
+        v porovnávači GearGrow platíte len províziou z predaja (eHUB, Dognet alebo priamo); stačí produktový XML feed vo
+        formáte Heureka alebo Google.</p>
 
-      <h2 class="pricing-title" id="kontakt">Kontakt</h2>
-      <div class="contact" id="contact" data-email="info@geargrow.sk" data-subject="Spolupráca s GearGrow"
-           data-write="Napíšte nám" data-copy="Kopírovať adresu" data-copied="Skopírované">
-        <a class="btn" href="mailto:info@geargrow.sk">info@geargrow.sk</a>
+      <div class="lead-box" id="kontakt">
+        <h2>Chcem ukážku pre môj e-shop</h2>
+        <p>Pošlite adresu e-shopu. Poradcu nastavíme na jednom z vašich produktov a pošleme vám odkaz, aby ste ho videli
+          vo vlastnom obchode.</p>
+        <form id="lead-form" class="lead-form" novalidate data-api="https://api.geargrow.sk" data-sitekey="0x4AAAAAAGjDhksqKwY_mpYa" data-lang="sk">
+          <label>Adresa vášho e-shopu<input name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.vas-eshop.sk" required></label>
+          <label>Váš e-mail<input name="email" type="email" autocomplete="email" placeholder="meno@vas-eshop.sk" required></label>
+          <input type="hidden" name="plan" value="">
+          <label class="hp" aria-hidden="true">Web<input name="web" type="text" tabindex="-1" autocomplete="off"></label>
+          <p class="lead-plan" id="lead-plan" hidden></p>
+          <div class="lead-ts"></div>
+          <button class="btn" type="submit">Pripraviť ukážku na mojom produkte</button>
+          <p class="lead-status" id="lead-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="lead-small">Adresu e-shopu a e-mail použijeme len na odpoveď (<a href="/ochrana-sukromia/">ochrana súkromia</a>).
+          Radšej e-mailom? info@geargrow.sk</p>
       </div>
     </div>
   </section>
@@ -655,21 +698,86 @@
 </main>
 <script>
 (function () {
-  /* Contact for e-shops: the address with a mail button and a copy button (without script the plain mail link stays). */
-  var box = document.getElementById("contact");
-  if (!box) return;
-  var mail = box.getAttribute("data-email"), d = function (k) { return box.getAttribute("data-" + k); };
-  box.textContent = "";
-  var code = document.createElement("code"); code.id = "mail"; code.textContent = mail;
-  var write = document.createElement("a"); write.className = "btn"; write.textContent = d("write");
-  write.href = "mailto:" + mail + "?subject=" + encodeURIComponent(d("subject"));
-  var copy = document.createElement("button"); copy.type = "button"; copy.className = "btn ghost"; copy.textContent = d("copy");
-  copy.addEventListener("click", function () {
-    var done = function () { copy.textContent = d("copied"); setTimeout(function () { copy.textContent = d("copy"); }, 1800); };
-    var select = function () { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mail).then(done, select); else select();
+  /* "Chcem ukážku pre môj e-shop": the plan buttons pre-select the plan, the form sends the shop's address and e-mail
+     to the GearGrow API (Turnstile against robots, loaded only on submit). Without script the buttons jump to the form. */
+  var form = document.getElementById("lead-form");
+  if (!form) return;
+  var T = {
+    sk: { plans: { maly: "Malý e-shop", stredny: "Stredný e-shop", velky: "Veľký e-shop" }, chosen: "Zvolený balík: ",
+      url: "Zadajte adresu e-shopu, napríklad www.vas-eshop.sk.", email: "Zadajte platný e-mail.",
+      sending: "Odosielam…", done: "Ďakujeme. Ukážku na vašom produkte pripravíme a ozveme sa e-mailom.",
+      human: "Overenie, že nie ste robot, sa nepodarilo. Skúste to znova.",
+      failed: "Niečo sa nepodarilo. Skúste to o chvíľu znova alebo napíšte na info@geargrow.sk." },
+    cs: { plans: { maly: "Malý e-shop", stredny: "Střední e-shop", velky: "Velký e-shop" }, chosen: "Zvolený balíček: ",
+      url: "Zadejte adresu e-shopu, například www.vas-eshop.cz.", email: "Zadejte platný e-mail.",
+      sending: "Odesílám…", done: "Děkujeme. Ukázku na vašem produktu připravíme a ozveme se e-mailem.",
+      human: "Ověření, že nejste robot, se nepodařilo. Zkuste to znovu.",
+      failed: "Něco se nepodařilo. Zkuste to za chvíli znovu nebo napište na info@geargrow.sk." }
+  }[form.getAttribute("data-lang")] ;
+  var api = form.getAttribute("data-api"), sitekey = form.getAttribute("data-sitekey");
+  var status = document.getElementById("lead-status"), planOut = document.getElementById("lead-plan");
+  var button = form.querySelector("button[type=submit]");
+  function say(text, bad) { status.textContent = text; status.className = "lead-status" + (bad ? " bad" : ""); }
+  Array.prototype.forEach.call(document.querySelectorAll(".plan-btn[data-plan]"), function (a) {
+    a.addEventListener("click", function () {
+      var plan = a.getAttribute("data-plan");
+      form.elements.plan.value = plan;
+      planOut.textContent = T.chosen + T.plans[plan];
+      planOut.hidden = false;
+      setTimeout(function () { form.elements.url.focus({ preventScroll: true }); }, 400);
+    });
   });
-  box.appendChild(code); box.appendChild(write); box.appendChild(copy);
+  var tsReady = null;
+  function loadTurnstile() {
+    if (tsReady) return tsReady;
+    tsReady = new Promise(function (resolve, reject) {
+      if (window.turnstile) { resolve(window.turnstile); return; }
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = function () { window.turnstile ? resolve(window.turnstile) : reject(new Error("turnstile")); };
+      s.onerror = function () { tsReady = null; reject(new Error("turnstile")); };
+      document.head.appendChild(s);
+    });
+    return tsReady;
+  }
+  function token() {
+    var box = form.querySelector(".lead-ts");
+    return loadTurnstile().then(function (ts) {
+      return new Promise(function (resolve, reject) {
+        box.textContent = "";
+        var id = ts.render(box, {
+          sitekey: sitekey, action: "lead", appearance: "interaction-only", size: "flexible", language: form.getAttribute("data-lang"),
+          callback: function (t) { resolve(t); setTimeout(function () { try { ts.remove(id); } catch (e) { /* removed */ } }, 0); },
+          "error-callback": function () { reject(new Error("turnstile")); },
+          "timeout-callback": function () { reject(new Error("turnstile")); }
+        });
+      });
+    });
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var url = form.elements.url.value.trim(), email = form.elements.email.value.trim();
+    if (!/^(https?:\/\/)?[^\s\/]+\.[a-z]{2,}(\/\S*)?$/i.test(url)) { say(T.url, true); form.elements.url.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { say(T.email, true); form.elements.email.focus(); return; }
+    button.disabled = true;
+    say(T.sending, false);
+    token().then(function (t) {
+      return fetch(api + "/lead", {
+        method: "POST", headers: { "Content-Type": "application/json" }, credentials: "omit",
+        body: JSON.stringify({ url: url, email: email, plan: form.elements.plan.value, lang: form.getAttribute("data-lang"),
+          web: form.elements.web.value, turnstileToken: t })
+      });
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.status === 403 ? "turnstile" : "failed");
+      form.reset();
+      planOut.hidden = true;
+      say(T.done, false);
+    })["catch"](function (err) {
+      button.disabled = false;
+      say(err && err.message === "turnstile" ? T.human : T.failed, true);
+    });
+  });
 })();
 </script>
 
