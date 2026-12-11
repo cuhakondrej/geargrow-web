@@ -282,6 +282,11 @@
   .price-card p.pilot { color: var(--ink); background: var(--p-mint); border-radius: 10px; padding: 8px 10px; font-size: .92rem; }
   .pricing-note { margin-top: 14px; color: var(--band-muted); max-width: 80ch; }
   .contact { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  section.legal h1 { font-size: clamp(1.6rem, 4.2vw, 2.5rem); }
+  .legal-text { max-width: 72ch; display: grid; gap: 10px; }
+  .legal-text h2 { font-size: 1.2rem; margin-top: 14px; }
+  .legal-text p, .legal-text ul { margin: 0; }
+  .legal-text ul { padding-left: 1.2em; display: grid; gap: 4px; }
   section.partners h1 { font-size: clamp(1.6rem, 4.2vw, 2.5rem); }
   section.partners .section-head p.lead { font-size: 1.08rem; }
   section.partners h2.pricing-title { font-size: 1.35rem; }
@@ -321,6 +326,7 @@
   .lang { margin-left: 0; }
   footer .src, footer .guides-foot { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   footer .guides-foot a { font-weight: 600; }
+  #privacy-foot a { font-weight: 600; white-space: nowrap; }
 
   /* guide cards and links */
   .guide-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -629,7 +635,7 @@
         <a href="https://geargrow.sk/velkost-detskeho-oblecenia/">Veľkosti detského oblečenia</a></p>
       <p class="guides-foot"><span>Pre e-shopy:</span>
         <a href="https://geargrow.sk/pre-obchody/">Veľkostný poradca a porovnávač pre obchody</a></p>
-      <p id="privacy-foot">Bez vášho súhlasu sa nič neukladá ani neodosiela, všetky výpočty prebiehajú vo vašom zariadení. Výnimkou sú e-mailové pripomienky veľkosti obuvi a oblečenia, ak si ich zapnete a prihlásenie potvrdíte v e-maile. Prevádzkovateľ (správca údajov): Ondrej Čuhák, info@geargrow.sk. Vtedy uložíme: e-mail, čas a znenie súhlasu, prezývku dieťaťa (ak ju zadáte), mesiac a rok narodenia, pohlavie, pri obuvi poslednú dĺžku chodidla, pri oblečení poslednú výšku (vždy s dátumom merania), sledované veci, z nich vypočítanú veľkosť (pri obuvi dĺžku stielky) a dátum ďalšej pripomienky a záznam o odoslaných e-mailoch (druh a dátum). Hrudník a pás, ak ich zadáte, použijeme len na výpočet veľkosti a neukladáme. Presný dátum narodenia neukladáme. Keď cez odkaz z e-mailu uložíte nové meranie, zapíšeme aj štatistický záznam bez e-mailu, prezývky a akejkoľvek väzby na dieťa (druh merania, pohlavie, vek v mesiacoch, odhad kalkulačky a nameraná hodnota, počet dní od predošlého merania a mesiac); slúži len na kontrolu presnosti kalkulačky a po odhlásení ostáva. Údaje sú v databáze Cloudflare v EÚ, e-maily posiela Brevo. Brevo pri e-mailoch anonymne počíta otvorenia a kliknutia (bez priradenia k vašej adrese), odkazy v e-mailoch preto vedú cez jeho server. Odkazom „Odhlásiť“ v každom e-maile sa všetko hneď zmaže; ponecháme len nečitateľný odtlačok (hash) adresy, aby sme bez nového potvrdenia nič neposlali. Nepotvrdené prihlásenie zmažeme po 7 dňoch. Návštevnosť stránky meriame anonymne a bez cookies (Cloudflare Web Analytics).</p><p class="events-note">Výnimka: anonymne počítame, koľkokrát sa použije kalkulačka a zdieľanie veľkostí (cez Umami, bez cookies). Odosiela sa len názov udalosti, jazyk a druh vybranej veci, nikdy údaje o dieťati.</p>
+      <p id="privacy-foot">Bez vášho súhlasu sa nič neukladá ani neodosiela, všetky výpočty prebiehajú vo vašom zariadení. Návštevnosť meriame anonymne a bez cookies. <a href="/ochrana-sukromia/">Ochrana súkromia</a></p>
       <div class="src">
         <span>Zdroje:</span>
         <a href="https://www.who.int/tools/child-growth-standards/standards/length-height-for-age" rel="noopener" target="_blank">WHO rastové štandardy (0–5 r.)</a>
