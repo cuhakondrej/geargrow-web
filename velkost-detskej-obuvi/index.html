@@ -2,7 +2,7 @@
 <html lang="sk" data-root="../" data-url-sk="/velkost-detskej-obuvi/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ekNaKgZMl8aFdYRTYnTYOq12aMYewJlqzsPG6cfaPVg=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-CfwOBhEfoQxF+s5KA8PRnoVYI4mFfRWMOQ0s0HyZ9dw=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is https://api.geargrow.sk; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ekNaKgZMl8aFdYRTYnTYOq12aMYewJlqzsPG6cfaPVg=' 'sha256-ZRBvieWDEXoiV2G4tFCGaJl97QpLXMVMPO5qaHGPmyk=' 'sha256-qwnjs/E5VN7PuNFVmPvIGpqIpKLmSTSFBKxcnbVPyyA=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is https://api.geargrow.sk; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Veľkosť detskej obuvi podľa dĺžky chodidla – tabuľka EU | GearGrow">
@@ -373,6 +373,7 @@
   .shop-offers { margin: 14px 0; padding-top: 14px; border-top: 1px solid var(--line); }
   .shop-offers h3 { margin: 0 0 4px; font-size: 1.05rem; }
   .shop-offers .offers-sub { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+  .shop-offers .offers-why { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); font-size: .88rem; line-height: 1.45; }
   .shop-offer { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px; margin: 0 0 8px;
     border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
   .shop-offer:hover { border-color: var(--accent); }
@@ -2181,6 +2182,32 @@
     });
     return best;
   }
+  // Brands number the same insole differently, so the models listed can carry several EU numbers (for 17 cm often
+  // 25 to 28). The note says why, with an example taken from the list itself: one insole length that two brands label
+  // with the most distant numbers; with no such pair, the range of numbers in the list. Only models matched by the insole.
+  function spreadNote(list, T) {
+    var by = {}, all = [];
+    list.forEach(function (h) {
+      var eu = h.m.ins ? offerSizes(h.m.v[0])[0] : NaN;
+      if (typeof eu !== "number" || isNaN(eu)) return;
+      all.push(eu);
+      (by[h.m.v[3]] = by[h.m.v[3]] || []).push({ eu: eu, b: String(h.p.b || "").trim().toLowerCase() });
+    });
+    if (all.length < 2) return "";
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pick = null;
+    if (lo === hi) return "";
+    Object.keys(by).forEach(function (k) {
+      var g = by[k], a = Math.min.apply(null, g.map(function (x) { return x.eu; })), z = Math.max.apply(null, g.map(function (x) { return x.eu; }));
+      // two different brands, both named by the shop, at the lowest and the highest number of this insole length
+      var ok = a < z && g.some(function (x) {
+        return x.eu === a && x.b && g.some(function (y) { return y.eu === z && y.b && y.b !== x.b; });
+      });
+      if (ok && (!pick || z - a > pick.z - pick.a || (z - a === pick.z - pick.a && +k < pick.mm))) pick = { mm: +k, a: a, z: z };
+    });
+    var n = function (x) { return String(x).replace(".", ","); };
+    return '<p class="offers-why"><strong>' + T.why + "</strong> " + (pick ?
+      T.pair(n((pick.mm / 10).toFixed(1)), n(pick.a), n(pick.z)) : T.range(n(lo), n(hi))) + " " + T.how + "</p>";
+  }
   // Who a model is for, from the shop's own data (build_offers.py): F girls, M boys, U both, "" not given.
   var SEX_G = { female: "F", male: "M" };
   var G_TEXT = { F: "dievčenské", M: "chlapčenské", U: "unisex", "": "pohlavie neuvedené" };
@@ -2226,6 +2253,10 @@
       box.setAttribute("aria-label", "Ponuky v tejto veľkosti");
       box.innerHTML = "<h3>V tejto veľkosti" + (who ? " pre " + who : "") +
         (names.length === 1 ? " v obchode " + esc(names[0]) : " v partnerských obchodoch") + "</h3>" +
+        spreadNote(hits.length ? hits : unknown, { why: "Prečo rôzne čísla?",
+          pair: function (cm, a, z) { return "Pre stielku " + cm + " cm má jedna značka číslo " + a + " a iná " + z + "."; },
+          range: function (a, z) { return "Každá značka čísluje inak, preto majú tieto modely čísla " + a + " až " + z + "."; },
+          how: "Modely sme vybrali podľa skutočnej vnútornej dĺžky topánky, nie podľa čísla na škatuli." }) +
         '<p class="offers-sub">' + (hits.length ? hits.length + plural(hits.length, " model", " modely", " modelov") +
           (names.length > 1 ? " z obchodov " + esc(names.join(", ")) : "") + ". " : "") +
         (who ? "Len modely, ktoré obchod označil ako " + (want === "M" ? "chlapčenské" : "dievčenské") + " alebo unisex. " : "") +
