@@ -2,7 +2,7 @@
 <html lang="sk" data-root="../" data-url-sk="/pre-obchody/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ekNaKgZMl8aFdYRTYnTYOq12aMYewJlqzsPG6cfaPVg=' 'sha256-LvnBRtEKg2WkRn/vK1y9heUeF1PdrRkiacR8jKhE0i8=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://api.geargrow.sk; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ekNaKgZMl8aFdYRTYnTYOq12aMYewJlqzsPG6cfaPVg=' 'sha256-S6Au6cBOc+bZNCJmXGL6YyoKi0q/LGh452cq8jifEIE=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://api.geargrow.sk; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="GearGrow pre e-shopy – viac objednávok detskej obuvi a oblečenia aj mimo sezóny">
@@ -271,17 +271,25 @@
   .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .price-card { background: var(--surface); border-radius: var(--radius); padding: 18px; display: grid; gap: 8px; align-content: start;
     box-shadow: 0 8px 24px rgb(var(--shade) / .07); border-top: 6px solid var(--p-mint); }
-  .price-card:nth-child(2) { border-top-color: var(--p-peach); }
-  .price-card:nth-child(3) { border-top-color: var(--tape); }
+  .price-card.featured { border-top-color: var(--tape); box-shadow: 0 10px 30px rgb(var(--shade) / .12); }
+  .price-card.anchor { border-top-color: var(--line); }
   .price-card p { color: var(--band-muted); }
   .price-tag { justify-self: start; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--mint-ink);
     background: var(--p-mint); border-radius: 999px; padding: 4px 10px; }
-  .price-card:nth-child(2) .price-tag { background: var(--p-peach); color: var(--peach-ink); }
-  .price-card:nth-child(3) .price-tag { background: var(--p-butter); color: var(--butter-ink); }
+  .price-card.featured .price-tag { background: var(--p-butter); color: var(--butter-ink); }
+  .price-card.anchor .price-tag { background: color-mix(in srgb, var(--band-ink) 8%, transparent); color: var(--band-muted); }
   .price-card h3 .price { font-size: 1.9rem; font-weight: 800; color: var(--band-ink); letter-spacing: -0.02em; }
   .price-list { margin: 0; padding-left: 1.1em; color: var(--band-muted); display: grid; gap: 3px; }
   .price-card p.pilot { color: var(--ink); background: var(--p-mint); border-radius: 10px; padding: 8px 10px; font-size: .92rem; }
   .pricing-note { margin-top: 14px; color: var(--band-muted); max-width: 80ch; }
+  .roi { margin: -4px 0 14px; max-width: 80ch; font-weight: 600; color: var(--band-ink); }
+  .pricing-feed { margin-top: 14px; max-width: 80ch; padding: 10px 14px; border-radius: 12px; background: var(--p-mint); color: var(--ink); }
+  .offer-shot { margin: 8px 0 0; display: grid; gap: 6px; }
+  .offer-shot img { width: 100%; max-width: 320px; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff;
+    box-shadow: 0 6px 18px rgb(var(--shade) / .08); }
+  .offer-shot figcaption { font-size: .86rem; color: var(--band-muted); }
+  .pilot-box .pilot-offer { font-size: 1.02rem; }
+  .pilot-box .pilot-btn { justify-self: start; margin-top: 4px; }
   .contact { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   section.legal h1 { font-size: clamp(1.6rem, 4.2vw, 2.5rem); }
   .legal-text { max-width: 72ch; display: grid; gap: 10px; }
@@ -583,64 +591,80 @@
           <p>Predpoveď veľkosti priamo pri produkte: obuv a korčule podľa zmeraného chodidla, oblečenie a výbava podľa výšky,
             prilby podľa obvodu hlavy. Rodič zvolí, kedy bude vec nosiť (hneď, budúcu zimu, leto). Veľkosť sa porovná s vašou
             tabuľkou veľkostí alebo s variantmi produktu.</p>
+          <figure class="offer-shot">
+            <img src="/nahlad-poradca.webp" width="511" height="670" loading="lazy" decoding="async"
+              alt="Poradca na stránke produktu: odporúčaná veľkosť 30 na zimu a v ponuke veľkostí obchodu je 30 už vybraná">
+            <figcaption>Poradca pri produkte: veľkosť na zimu a vybraný variant. Vyskúšajte si <a href="/pre-obchody/ukazka/">ukážku</a>.</figcaption>
+          </figure>
         </div>
         <div class="offer">
           <h3>Ponuky v porovnávači GearGrow</h3>
           <p>Rodič zadá dieťa a uvidí ponuky rôznych obchodov vo veľkosti, ktorú bude potrebovať, pri obuvi podľa dĺžky stielky
             konkrétneho modelu. Zoradiť si ich môže podľa toho, ako sedia, alebo od najlacnejších. Pri detskej obuvi už beží,
             pracujeme na ďalších kategóriách.</p>
+          <figure class="offer-shot">
+            <img src="/nahlad-porovnavac.webp" width="384" height="489" loading="lazy" decoding="async"
+              alt="Porovnávač GearGrow: ponuky detských tenisiek z viacerých e-shopov s dĺžkou stielky a cenou">
+            <figcaption>Porovnávač na geargrow.sk: ponuky e-shopov vo veľkosti, ktorú dieťa bude potrebovať.</figcaption>
+          </figure>
         </div>
       </div>
 
-      <div class="pilot-box">
+      <div class="pilot-box" id="pilot">
         <h2>60 dní zadarmo na skúšku</h2>
-        <p>Pilot pre prvých 5 e-shopov je na 60 dní zadarmo vrátane nasadenia – výmenou za prístup k číslam z GA4 a krátku
-          referenciu s logom, ak poradca prinesie výsledky. Po pilote sa nič automaticky neplatí.</p>
+        <p class="pilot-offer"><strong>Pre prvých 5 zakladajúcich partnerov: 60 dní zadarmo + trvalá zľava 25&nbsp;% z cenníka,
+          ak sa po pilote rozhodnete pokračovať.</strong> Nasadíme ešte pred januárovými výpredajmi.</p>
+        <p>Pilot je zadarmo vrátane nasadenia – výmenou za prístup k číslam z GA4 a krátku referenciu s logom, ak poradca
+          prinesie výsledky. Po pilote sa nič automaticky neplatí. Zľava 25&nbsp;% sa nesčítava so zľavou pre e-shopy
+          v porovnávači GearGrow (platí výhodnejšia), s ročnou platbou áno.</p>
+        <a class="btn plan-btn pilot-btn" href="#kontakt" data-plan="pilot">Chcem miesto v pilote (zostáva 5 miest)</a>
         <p class="platforms"><strong>Napojenie:</strong> jeden riadok kódu pri produkte, vloženie urobíme za vás. Funguje na
           Shoptet, Shopify, WooCommerce, PrestaShop, Upgates aj na e-shopoch na mieru. Poradca pri každom výpočte pošle na náš server len
           anonymné počítadlo s kľúčom vášho obchodu, nič o dieťati ani o zákazníkovi; podľa neho určujeme úroveň.</p>
       </div>
 
       <h2 class="pricing-title" id="cennik">Cenník veľkostného poradcu</h2>
+      <p class="roi">Pri priemernej marži 20&nbsp;€ na objednávke sa Stredný balík v porovnávači (79&nbsp;€) zaplatí už pri
+        4 dokončených objednávkach mesačne navyše; pri bicykloch alebo lyžiach s maržou nad 79&nbsp;€ už po prvej.</p>
       <div class="pricing">
         <div class="price-card">
           <span class="price-tag">Malý e-shop</span>
           <h3><span class="price">49&nbsp;€</span> mesačne</h3>
           <ul class="price-list">
-            <li>do 500 produktov</li>
             <li>do 1&nbsp;000 výpočtov mesačne</li>
-            <li>tabuľky veľkostí až 3 značiek nastavíme za vás</li>
+            <li>ručné tabuľky veľkostí až 3 značiek nastavíme za vás</li>
             <li>nasadenie zadarmo</li>
           </ul>
           <p class="pilot">E-shop v porovnávači GearGrow: <strong>39&nbsp;€ mesačne</strong></p>
           <a class="btn plan-btn" href="#kontakt" data-plan="maly">Chcem ukážku pre môj e-shop</a>
         </div>
-        <div class="price-card">
+        <div class="price-card featured">
           <span class="price-tag">Stredný e-shop</span>
           <h3><span class="price">99&nbsp;€</span> mesačne</h3>
           <ul class="price-list">
-            <li>500 až 3&nbsp;000 produktov</li>
             <li>do 5&nbsp;000 výpočtov mesačne</li>
-            <li>tabuľky veľkostí až 20 značiek nastavíme za vás</li>
+            <li>ručné tabuľky veľkostí až 20 značiek nastavíme za vás</li>
             <li>nasadenie zadarmo</li>
           </ul>
           <p class="pilot">E-shop v porovnávači GearGrow: <strong>79&nbsp;€ mesačne</strong></p>
           <a class="btn plan-btn" href="#kontakt" data-plan="stredny">Chcem ukážku pre môj e-shop</a>
         </div>
-        <div class="price-card">
+        <div class="price-card anchor">
           <span class="price-tag">Veľký e-shop</span>
           <h3><span class="price">189&nbsp;€</span> mesačne</h3>
           <ul class="price-list">
-            <li>nad 3&nbsp;000 produktov</li>
             <li>do 20&nbsp;000 výpočtov mesačne</li>
-            <li>tabuľky veľkostí všetkých značiek nastavíme za vás</li>
+            <li>ručné tabuľky veľkostí všetkých značiek nastavíme za vás</li>
             <li>nasadenie zadarmo pri ročnej platbe, pri mesačnej 199&nbsp;€</li>
           </ul>
           <p class="pilot">E-shop v porovnávači GearGrow: <strong>149&nbsp;€ mesačne</strong></p>
           <a class="btn plan-btn" href="#kontakt" data-plan="velky">Chcem ukážku pre môj e-shop</a>
         </div>
       </div>
-      <p class="pricing-note">Produkty počítame bez veľkostí: model topánok v desiatich veľkostiach je jeden produkt. Ročne máte
+      <p class="pricing-feed"><strong>Dĺžky stielok vo feede = bez limitu značiek.</strong> Ak má váš XML feed dĺžku stielky
+        pri produktoch, nastavíme poradcu z feedu pre neobmedzený počet značiek; limit 3 / 20 značiek platí len pre ručné
+        dopĺňanie chýbajúcich tabuliek.</p>
+      <p class="pricing-note">Rozhoduje počet mesačných výpočtov, počet produktov v katalógu neobmedzujeme. Ročne máte
         2 mesiace zadarmo (490&nbsp;€, 990&nbsp;€ alebo 1&nbsp;890&nbsp;€; v porovnávači 390&nbsp;€, 790&nbsp;€ alebo 1&nbsp;490&nbsp;€).
         Keď výpočty prekročia limit dva mesiace po sebe, ponúkneme vyššiu úroveň, nič sa automaticky nedoúčtuje. Ponuky
         v porovnávači GearGrow platíte len províziou z predaja (eHUB, Dognet alebo priamo); stačí produktový XML feed vo
@@ -705,12 +729,12 @@
   var form = document.getElementById("lead-form");
   if (!form) return;
   var T = {
-    sk: { plans: { maly: "Malý e-shop", stredny: "Stredný e-shop", velky: "Veľký e-shop" }, chosen: "Zvolený balík: ",
+    sk: { plans: { maly: "Malý e-shop", stredny: "Stredný e-shop", velky: "Veľký e-shop", pilot: "Pilot – zakladajúci partner" }, chosen: "Zvolený balík: ",
       url: "Zadajte adresu e-shopu, napríklad www.vas-eshop.sk.", email: "Zadajte platný e-mail.",
       sending: "Odosielam…", done: "Ďakujeme. Ukážku na vašom produkte pripravíme a ozveme sa e-mailom.",
       human: "Overenie, že nie ste robot, sa nepodarilo. Skúste to znova.",
       failed: "Niečo sa nepodarilo. Skúste to o chvíľu znova alebo napíšte na info@geargrow.sk." },
-    cs: { plans: { maly: "Malý e-shop", stredny: "Střední e-shop", velky: "Velký e-shop" }, chosen: "Zvolený balíček: ",
+    cs: { plans: { maly: "Malý e-shop", stredny: "Střední e-shop", velky: "Velký e-shop", pilot: "Pilot – zakládající partner" }, chosen: "Zvolený balíček: ",
       url: "Zadejte adresu e-shopu, například www.vas-eshop.cz.", email: "Zadejte platný e-mail.",
       sending: "Odesílám…", done: "Děkujeme. Ukázku na vašem produktu připravíme a ozveme se e-mailem.",
       human: "Ověření, že nejste robot, se nepodařilo. Zkuste to znovu.",

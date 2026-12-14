@@ -271,17 +271,25 @@
   .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .price-card { background: var(--surface); border-radius: var(--radius); padding: 18px; display: grid; gap: 8px; align-content: start;
     box-shadow: 0 8px 24px rgb(var(--shade) / .07); border-top: 6px solid var(--p-mint); }
-  .price-card:nth-child(2) { border-top-color: var(--p-peach); }
-  .price-card:nth-child(3) { border-top-color: var(--tape); }
+  .price-card.featured { border-top-color: var(--tape); box-shadow: 0 10px 30px rgb(var(--shade) / .12); }
+  .price-card.anchor { border-top-color: var(--line); }
   .price-card p { color: var(--band-muted); }
   .price-tag { justify-self: start; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--mint-ink);
     background: var(--p-mint); border-radius: 999px; padding: 4px 10px; }
-  .price-card:nth-child(2) .price-tag { background: var(--p-peach); color: var(--peach-ink); }
-  .price-card:nth-child(3) .price-tag { background: var(--p-butter); color: var(--butter-ink); }
+  .price-card.featured .price-tag { background: var(--p-butter); color: var(--butter-ink); }
+  .price-card.anchor .price-tag { background: color-mix(in srgb, var(--band-ink) 8%, transparent); color: var(--band-muted); }
   .price-card h3 .price { font-size: 1.9rem; font-weight: 800; color: var(--band-ink); letter-spacing: -0.02em; }
   .price-list { margin: 0; padding-left: 1.1em; color: var(--band-muted); display: grid; gap: 3px; }
   .price-card p.pilot { color: var(--ink); background: var(--p-mint); border-radius: 10px; padding: 8px 10px; font-size: .92rem; }
   .pricing-note { margin-top: 14px; color: var(--band-muted); max-width: 80ch; }
+  .roi { margin: -4px 0 14px; max-width: 80ch; font-weight: 600; color: var(--band-ink); }
+  .pricing-feed { margin-top: 14px; max-width: 80ch; padding: 10px 14px; border-radius: 12px; background: var(--p-mint); color: var(--ink); }
+  .offer-shot { margin: 8px 0 0; display: grid; gap: 6px; }
+  .offer-shot img { width: 100%; max-width: 320px; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff;
+    box-shadow: 0 6px 18px rgb(var(--shade) / .08); }
+  .offer-shot figcaption { font-size: .86rem; color: var(--band-muted); }
+  .pilot-box .pilot-offer { font-size: 1.02rem; }
+  .pilot-box .pilot-btn { justify-self: start; margin-top: 4px; }
   .contact { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   section.legal h1 { font-size: clamp(1.6rem, 4.2vw, 2.5rem); }
   .legal-text { max-width: 72ch; display: grid; gap: 10px; }
