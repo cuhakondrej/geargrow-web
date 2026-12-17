@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "imgHosts": [
   "cdn.myshoptet.com",
   "i00.eu",
@@ -16,20 +16,20 @@
   "littleshoes": {
    "name": "LittleShoes.sk",
    "net": "ehub",
-   "products": 2039,
-   "withInsole": 2039
+   "products": 2040,
+   "withInsole": 2040
   },
   "prezuvky": {
    "name": "Prezuvky.sk",
    "net": "dognet",
-   "products": 617,
-   "withInsole": 615
+   "products": 616,
+   "withInsole": 614
   },
   "pidilidi": {
    "name": "Pidilidi.sk",
    "net": "ehub",
-   "products": 1296,
-   "withInsole": 358
+   "products": 1299,
+   "withInsole": 359
   }
  },
  "items": {
@@ -86,11 +86,11 @@
     }
    },
    "littleshoes": {
-    "products": 179,
-    "barefoot": 179,
-    "withInsole": 179,
+    "products": 178,
+    "barefoot": 178,
+    "withInsole": 178,
     "gender": {
-     "F": 88,
+     "F": 87,
      "M": 67,
      "U": 24
     }
@@ -106,11 +106,11 @@
     }
    },
    "prezuvky": {
-    "products": 336,
+    "products": 335,
     "barefoot": 0,
-    "withInsole": 334,
+    "withInsole": 333,
     "gender": {
-     "U": 336
+     "U": 335
     }
    }
   },
@@ -124,13 +124,13 @@
     }
    },
    "littleshoes": {
-    "products": 249,
-    "barefoot": 249,
-    "withInsole": 249,
+    "products": 250,
+    "barefoot": 250,
+    "withInsole": 250,
     "gender": {
      "F": 118,
      "M": 64,
-     "U": 67
+     "U": 68
     }
    },
    "prezuvky": {
@@ -195,21 +195,21 @@
     }
    },
    "littleshoes": {
-    "products": 933,
-    "barefoot": 933,
-    "withInsole": 933,
+    "products": 934,
+    "barefoot": 934,
+    "withInsole": 934,
     "gender": {
-     "F": 415,
+     "F": 416,
      "M": 339,
      "U": 179
     }
    },
    "pidilidi": {
-    "products": 629,
+    "products": 630,
     "barefoot": 346,
     "withInsole": 190,
     "gender": {
-     "F": 224,
+     "F": 225,
      "M": 238,
      "U": 167
     }
@@ -256,12 +256,12 @@
     }
    },
    "pidilidi": {
-    "products": 319,
+    "products": 321,
     "barefoot": 138,
-    "withInsole": 87,
+    "withInsole": 88,
     "gender": {
-     "F": 149,
-     "M": 98,
+     "F": 150,
+     "M": 99,
      "U": 72
     }
    },
