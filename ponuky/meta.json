@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "imgHosts": [
   "cdn.myshoptet.com",
   "i00.eu",
@@ -10,14 +10,14 @@
   "cooltopanky": {
    "name": "CoolTopánky.sk",
    "net": "ehub",
-   "products": 1503,
+   "products": 1282,
    "withInsole": 432
   },
   "littleshoes": {
    "name": "LittleShoes.sk",
    "net": "ehub",
-   "products": 2044,
-   "withInsole": 2044
+   "products": 2047,
+   "withInsole": 2047
   },
   "prezuvky": {
    "name": "Prezuvky.sk",
@@ -28,20 +28,20 @@
   "pidilidi": {
    "name": "Pidilidi.sk",
    "net": "ehub",
-   "products": 1298,
+   "products": 1299,
    "withInsole": 359
   }
  },
  "items": {
   "gumaky": {
    "cooltopanky": {
-    "products": 126,
+    "products": 125,
     "barefoot": 0,
     "withInsole": 104,
     "gender": {
      "F": 5,
      "M": 19,
-     "-": 102
+     "-": 101
     }
    },
    "littleshoes": {
@@ -75,14 +75,14 @@
   },
   "papuce": {
    "cooltopanky": {
-    "products": 350,
+    "products": 256,
     "barefoot": 16,
     "withInsole": 26,
     "gender": {
-     "F": 116,
-     "M": 160,
+     "F": 76,
+     "M": 108,
      "U": 1,
-     "-": 73
+     "-": 71
     }
    },
    "littleshoes": {
@@ -90,8 +90,8 @@
     "barefoot": 180,
     "withInsole": 180,
     "gender": {
-     "F": 88,
-     "M": 68,
+     "F": 89,
+     "M": 67,
      "U": 24
     }
    },
@@ -144,13 +144,13 @@
   },
   "sandale": {
    "cooltopanky": {
-    "products": 302,
+    "products": 268,
     "barefoot": 11,
     "withInsole": 86,
     "gender": {
-     "F": 85,
-     "M": 74,
-     "-": 143
+     "F": 64,
+     "M": 63,
+     "-": 141
     }
    },
    "littleshoes": {
@@ -184,23 +184,23 @@
   },
   "tenisky": {
    "cooltopanky": {
-    "products": 551,
-    "barefoot": 78,
+    "products": 462,
+    "barefoot": 77,
     "withInsole": 126,
     "gender": {
-     "F": 88,
-     "M": 93,
+     "F": 62,
+     "M": 68,
      "U": 3,
-     "-": 367
+     "-": 329
     }
    },
    "littleshoes": {
-    "products": 934,
-    "barefoot": 934,
-    "withInsole": 934,
+    "products": 933,
+    "barefoot": 933,
+    "withInsole": 933,
     "gender": {
      "F": 416,
-     "M": 339,
+     "M": 338,
      "U": 179
     }
    },
@@ -235,33 +235,33 @@
   },
   "zimna_obuv": {
    "cooltopanky": {
-    "products": 152,
+    "products": 149,
     "barefoot": 13,
     "withInsole": 72,
     "gender": {
-     "F": 13,
-     "M": 18,
+     "F": 11,
+     "M": 17,
      "U": 4,
      "-": 117
     }
    },
    "littleshoes": {
-    "products": 377,
-    "barefoot": 377,
-    "withInsole": 377,
+    "products": 381,
+    "barefoot": 381,
+    "withInsole": 381,
     "gender": {
-     "F": 186,
+     "F": 187,
      "M": 114,
-     "U": 77
+     "U": 80
     }
    },
    "pidilidi": {
-    "products": 320,
+    "products": 321,
     "barefoot": 138,
     "withInsole": 88,
     "gender": {
      "F": 150,
-     "M": 98,
+     "M": 99,
      "U": 72
     }
    },
