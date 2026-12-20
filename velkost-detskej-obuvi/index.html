@@ -282,7 +282,14 @@
   .price-list { margin: 0; padding-left: 1.1em; color: var(--band-muted); display: grid; gap: 3px; }
   .price-card p.pilot { color: var(--ink); background: var(--p-mint); border-radius: 10px; padding: 8px 10px; font-size: .92rem; }
   .pricing-note { margin-top: 14px; color: var(--band-muted); max-width: 80ch; }
-  .pricing-unsure, .author-note { margin-top: 14px; max-width: 80ch; color: var(--band-ink); }
+  .pricing-unsure { margin-top: 14px; max-width: 80ch; color: var(--band-ink); }
+  .author { display: flex; gap: 22px; align-items: flex-start; }
+  .author .section-head { margin-bottom: 0; }
+  .author-photo { flex: none; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--p-butter, #fff3c8); background: #fff; }
+  .author-box { margin-top: 14px; max-width: 80ch; align-items: center; }
+  .author-box .author-photo { width: 88px; height: 88px; }
+  .author-box p { margin: 0; color: var(--band-ink); }
+  @media (max-width: 560px) { .author { flex-direction: column; gap: 12px; } .author-box { align-items: flex-start; } }
   .roi { margin: -4px 0 14px; max-width: 80ch; font-weight: 600; color: var(--band-ink); }
   .pricing-feed { margin-top: 14px; max-width: 80ch; padding: 10px 14px; border-radius: 12px; background: var(--p-mint); color: var(--ink); }
   .offer-shot { margin: 8px 0 0; display: grid; gap: 6px; }
@@ -857,12 +864,14 @@
   </section>
   <section class="block" id="kto-za-tym-stoji">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Kto za tým stojí</span>
-        <h2>Od rodiča pre rodičov</h2>
-        <p>Som Ondrej Čuhák a GearGrow robím ako rodič. Kalkulačka je zadarmo, bez registrácie a nepatrí žiadnemu obchodu.
-          Výpočty stoja na rastových krivkách WHO a vedeckých štúdiách, ktoré nájdete v pätičke. Ak vám niečo nesedí alebo
-          chýba vec, ktorú kupujete, napíšte mi na <a href="mailto:info@geargrow.sk">info@geargrow.sk</a>.</p>
+      <div class="author">
+        <img class="author-photo" src="/foto-ondrej.webp" width="160" height="160" loading="lazy" decoding="async" alt="Ondrej Čuhák">
+        <div class="section-head">
+          <span class="eyebrow">Kto za tým stojí</span>
+          <h2>Od rodiča pre rodičov</h2>
+          <p>Som Ondrej Čuhák a sám som rodič. S manželkou sme často riešili, akú veľkosť kúpiť synovi, keď boli veci pred sezónou vo výpredaji. Kým sme sa rozhodli, zľavnený tovar sa zvyčajne vypredal a veľkosť, pre ktorú sme sa nakoniec rozhodli, už nebola. Preto som urobil GearGrow: aby ste veľkosť na sezónu vedeli hneď a stihli kúpiť, kým je z čoho vyberať.</p>
+          <p>Kalkulačka je zadarmo, bez registrácie a nepatrí žiadnemu obchodu. Výpočty stoja na rastových krivkách WHO a vedeckých štúdiách, ktoré nájdete v pätičke. Ak vám niečo nesedí alebo chýba vec, ktorú kupujete, napíšte mi na <a href="mailto:info@geargrow.sk">info@geargrow.sk</a>.</p>
+        </div>
       </div>
     </div>
   </section>
