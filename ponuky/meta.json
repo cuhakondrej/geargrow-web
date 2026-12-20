@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "imgHosts": [
   "cdn.myshoptet.com",
   "i00.eu",
@@ -10,14 +10,14 @@
   "cooltopanky": {
    "name": "CoolTopánky.sk",
    "net": "ehub",
-   "products": 1282,
+   "products": 1504,
    "withInsole": 432
   },
   "littleshoes": {
    "name": "LittleShoes.sk",
    "net": "ehub",
-   "products": 2047,
-   "withInsole": 2047
+   "products": 2045,
+   "withInsole": 2045
   },
   "prezuvky": {
    "name": "Prezuvky.sk",
@@ -35,13 +35,13 @@
  "items": {
   "gumaky": {
    "cooltopanky": {
-    "products": 125,
+    "products": 126,
     "barefoot": 0,
     "withInsole": 104,
     "gender": {
      "F": 5,
      "M": 19,
-     "-": 101
+     "-": 102
     }
    },
    "littleshoes": {
@@ -75,14 +75,14 @@
   },
   "papuce": {
    "cooltopanky": {
-    "products": 256,
+    "products": 350,
     "barefoot": 16,
     "withInsole": 26,
     "gender": {
-     "F": 76,
-     "M": 108,
+     "F": 116,
+     "M": 160,
      "U": 1,
-     "-": 71
+     "-": 73
     }
    },
    "littleshoes": {
@@ -144,13 +144,13 @@
   },
   "sandale": {
    "cooltopanky": {
-    "products": 268,
+    "products": 302,
     "barefoot": 11,
     "withInsole": 86,
     "gender": {
-     "F": 64,
-     "M": 63,
-     "-": 141
+     "F": 85,
+     "M": 74,
+     "-": 143
     }
    },
    "littleshoes": {
@@ -184,22 +184,22 @@
   },
   "tenisky": {
    "cooltopanky": {
-    "products": 462,
-    "barefoot": 77,
+    "products": 552,
+    "barefoot": 79,
     "withInsole": 126,
     "gender": {
-     "F": 62,
-     "M": 68,
+     "F": 88,
+     "M": 94,
      "U": 3,
-     "-": 329
+     "-": 367
     }
    },
    "littleshoes": {
-    "products": 933,
-    "barefoot": 933,
-    "withInsole": 933,
+    "products": 932,
+    "barefoot": 932,
+    "withInsole": 932,
     "gender": {
-     "F": 416,
+     "F": 415,
      "M": 338,
      "U": 179
     }
@@ -235,22 +235,22 @@
   },
   "zimna_obuv": {
    "cooltopanky": {
-    "products": 149,
+    "products": 152,
     "barefoot": 13,
     "withInsole": 72,
     "gender": {
-     "F": 11,
-     "M": 17,
+     "F": 13,
+     "M": 18,
      "U": 4,
      "-": 117
     }
    },
    "littleshoes": {
-    "products": 381,
-    "barefoot": 381,
-    "withInsole": 381,
+    "products": 380,
+    "barefoot": 380,
+    "withInsole": 380,
     "gender": {
-     "F": 187,
+     "F": 186,
      "M": 114,
      "U": 80
     }
