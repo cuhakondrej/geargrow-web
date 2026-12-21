@@ -11,7 +11,7 @@
   "cooltopanky": {
    "name": "CoolTopánky.sk",
    "net": "ehub",
-   "products": 1504,
+   "products": 1500,
    "withInsole": 432
   },
   "littleshoes": {
@@ -30,7 +30,7 @@
    "name": "Pidilidi.sk",
    "net": "ehub",
    "products": 1298,
-   "withInsole": 358
+   "withInsole": 357
   },
   "milinko": {
    "name": "Milinko-oblecenie.sk",
@@ -55,13 +55,13 @@
   },
   "gumaky": {
    "cooltopanky": {
-    "products": 126,
+    "products": 125,
     "barefoot": 0,
     "withInsole": 104,
     "gender": {
      "F": 5,
      "M": 19,
-     "-": 102
+     "-": 101
     }
    },
    "littleshoes": {
@@ -244,14 +244,14 @@
   },
   "tenisky": {
    "cooltopanky": {
-    "products": 552,
+    "products": 549,
     "barefoot": 79,
     "withInsole": 126,
     "gender": {
-     "F": 88,
+     "F": 87,
      "M": 94,
      "U": 3,
-     "-": 367
+     "-": 365
     }
    },
    "littleshoes": {
@@ -267,7 +267,7 @@
    "pidilidi": {
     "products": 630,
     "barefoot": 346,
-    "withInsole": 190,
+    "withInsole": 189,
     "gender": {
      "F": 225,
      "M": 238,
