@@ -23,8 +23,8 @@
   "prezuvky": {
    "name": "Prezuvky.sk",
    "net": "dognet",
-   "products": 616,
-   "withInsole": 614
+   "products": 615,
+   "withInsole": 613
   },
   "pidilidi": {
    "name": "Pidilidi.sk",
@@ -85,11 +85,11 @@
     }
    },
    "prezuvky": {
-    "products": 6,
+    "products": 5,
     "barefoot": 0,
-    "withInsole": 6,
+    "withInsole": 5,
     "gender": {
-     "U": 6
+     "U": 5
     }
    }
   },
