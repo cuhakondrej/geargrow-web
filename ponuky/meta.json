@@ -28,11 +28,30 @@
   "pidilidi": {
    "name": "Pidilidi.sk",
    "net": "ehub",
-   "products": 1299,
-   "withInsole": 359
+   "products": 1298,
+   "withInsole": 358
+  },
+  "milinko": {
+   "name": "Milinko-oblecenie.sk",
+   "net": "dognet",
+   "products": 205,
+   "withInsole": 0
   }
  },
  "items": {
+  "body_dupacky": {
+   "milinko": {
+    "products": 193,
+    "barefoot": 0,
+    "withInsole": 0,
+    "gender": {
+     "F": 4,
+     "M": 3,
+     "U": 3,
+     "-": 183
+    }
+   }
+  },
   "gumaky": {
    "cooltopanky": {
     "products": 126,
@@ -70,6 +89,46 @@
     "withInsole": 6,
     "gender": {
      "U": 6
+    }
+   }
+  },
+  "kombineza_babatko": {
+   "milinko": {
+    "products": 1,
+    "barefoot": 0,
+    "withInsole": 0,
+    "gender": {
+     "-": 1
+    }
+   }
+  },
+  "leginy": {
+   "milinko": {
+    "products": 3,
+    "barefoot": 0,
+    "withInsole": 0,
+    "gender": {
+     "-": 3
+    }
+   }
+  },
+  "mikina": {
+   "milinko": {
+    "products": 3,
+    "barefoot": 0,
+    "withInsole": 0,
+    "gender": {
+     "-": 3
+    }
+   }
+  },
+  "nohavice": {
+   "milinko": {
+    "products": 1,
+    "barefoot": 0,
+    "withInsole": 0,
+    "gender": {
+     "M": 1
     }
    }
   },
@@ -223,6 +282,16 @@
     }
    }
   },
+  "tricko": {
+   "milinko": {
+    "products": 4,
+    "barefoot": 0,
+    "withInsole": 0,
+    "gender": {
+     "-": 4
+    }
+   }
+  },
   "turisticka_obuv": {
    "cooltopanky": {
     "products": 3,
@@ -256,12 +325,12 @@
     }
    },
    "pidilidi": {
-    "products": 321,
+    "products": 320,
     "barefoot": 138,
-    "withInsole": 88,
+    "withInsole": 87,
     "gender": {
      "F": 150,
-     "M": 99,
+     "M": 98,
      "U": 72
     }
    },
