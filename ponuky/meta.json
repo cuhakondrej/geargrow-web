@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "imgHosts": [
   "cdn.myshoptet.com",
   "i00.eu",
@@ -30,7 +30,7 @@
    "name": "Pidilidi.sk",
    "net": "ehub",
    "products": 1298,
-   "withInsole": 357
+   "withInsole": 358
   },
   "milinko": {
    "name": "Milinko-oblecenie.sk",
@@ -328,7 +328,7 @@
    "pidilidi": {
     "products": 320,
     "barefoot": 138,
-    "withInsole": 87,
+    "withInsole": 88,
     "gender": {
      "F": 150,
      "M": 98,
