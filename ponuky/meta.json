@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "imgHosts": [
   "cdn.myshoptet.com",
   "i00.eu",
@@ -11,7 +11,7 @@
   "cooltopanky": {
    "name": "CoolTopánky.sk",
    "net": "ehub",
-   "products": 1500,
+   "products": 1498,
    "withInsole": 432
   },
   "littleshoes": {
@@ -135,12 +135,12 @@
   },
   "papuce": {
    "cooltopanky": {
-    "products": 350,
+    "products": 348,
     "barefoot": 16,
     "withInsole": 26,
     "gender": {
      "F": 116,
-     "M": 160,
+     "M": 158,
      "U": 1,
      "-": 73
     }
