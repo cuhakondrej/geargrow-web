@@ -155,7 +155,7 @@
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; min-width: 0; box-shadow: 0 8px 24px rgb(var(--shade) / .06); }
   .sample { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 9px 12px; font-size: .9rem; margin-bottom: 14px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-  fieldset + fieldset { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); }
+  fieldset + fieldset { margin-top: 22px; padding-top: 4px; border-top: 1px dashed var(--line); }
   legend { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; padding: 0; margin-bottom: 10px; display: flex; gap: 8px; align-items: baseline; }
   legend .step { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--p-mint); color: var(--ink); font-size: .8rem; }
   fieldset:nth-of-type(2) legend .step { background: var(--p-peach); }
@@ -582,6 +582,10 @@
   .helper { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
     margin: 0 0 16px; padding: 10px 8px 10px 10px; border-radius: 18px; background: var(--surface);
     border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgb(var(--shade) / .45); }
+  .helper:not([hidden]) + .sample { display: none; }  /* he says it himself; the result keeps its own warning */
+  .field.next-step { outline: 3px solid var(--tape); outline-offset: 5px; border-radius: 10px; }
+  #measures { margin-top: 14px; }
+  #no-measures { margin: 12px 0 0; color: var(--muted); font-size: .9rem; }
   .helper-rastik { width: 60px; cursor: pointer; align-self: end; }
   .helper-rastik svg, .hero-rastik svg { overflow: visible; }
   .helper-bubble { position: relative; background: var(--p-butter); color: var(--ink); border-radius: 14px; padding: 10px 14px;
@@ -597,6 +601,7 @@
   .hero-rastik[role="button"] { cursor: pointer; border-radius: 18px; }
   .hero-rastik:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 4px; }
   @media (min-width: 861px) {
+    .helper-bubble { min-height: 112px; display: grid; align-content: center; }  /* the fields below stay put when he talks */
     .helper { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 68px); z-index: 3; }
   }
   @media (max-width: 860px) {
