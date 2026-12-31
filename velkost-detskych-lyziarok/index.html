@@ -2,7 +2,7 @@
 <html lang="sk" data-root="../" data-url-sk="/velkost-detskych-lyziarok/">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ekNaKgZMl8aFdYRTYnTYOq12aMYewJlqzsPG6cfaPVg=' 'sha256-wp1JKXzdGrBk219NmtFhe9el95UbH9vAjg9MZoIN2f8=' 'sha256-0IFuJGzbietzvIaawNb12puNxOxtg9mLShX3XKHqvRQ=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.milinko-oblecenie.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is https://api.geargrow.sk; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ekNaKgZMl8aFdYRTYnTYOq12aMYewJlqzsPG6cfaPVg=' 'sha256-wp1JKXzdGrBk219NmtFhe9el95UbH9vAjg9MZoIN2f8=' 'sha256-9zaLaIN5z7nw6sPPCtyz74esub11fUmw/BbiCrqeBbs=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.myshoptet.com https://i00.eu https://www.cooltopanky.sk https://www.milinko-oblecenie.sk https://www.prezuvky.sk; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://gateway.umami.is https://api.geargrow.sk; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Veľkosť detských lyžiarok – tabuľka podľa dĺžky chodidla (Mondopoint) | GearGrow">
@@ -2355,6 +2355,7 @@
   var RASTIK_HAPPY = document.getElementById("rastik-tesi-sa").innerHTML;
   var RASTIK_POINTS = document.getElementById("rastik-ukazuje").innerHTML;
   var lastSig = "";
+  var lastRec = null;     // the recommendation on the page now, for Rastík
   // Who the result is computed for, in every result: a parent who forgot to switch it sees it at once.
   var SEX_LINE = { female: "Vypočítané pre: <strong>dievča</strong>", male: "Vypočítané pre: <strong>chlapca</strong>", unspecified: "<strong>Pohlavie neuvedené:</strong> počítame s priemerom dievčat a chlapcov" }, SEX_CHANGE = "Zmeniť";
   function sexLine(sex) {
@@ -2426,10 +2427,12 @@
     var sig = JSON.stringify([child, itemSel.value, spec, pendingSample()]);
     if (sig === lastSig && result.firstChild) return;
     lastSig = sig;
+    lastRec = null;
     try {
       if (targetSel.value === "custom" && !spec) throw new G.SizingError("Vyberte mesiac, do kedy vec potrebujete.", "month");
       var r = G.recommend(child, itemSel.value, spec, { lang: LANG });
       setInvalid(null);
+      lastRec = r;
       var m = r.measure, html, notes = r.notes;
       var chips = function (list) { return list.map(function (a) { return '<span class="chip">' + esc(a) + "</span>"; }).join(""); };
       if (m && m.leads) {
@@ -2970,9 +2973,21 @@
     otherTarget: "Zmeniť termín",
     error: "Tu treba niečo opraviť: ",
     fix: "Opraviť",
-    done: "Hotovo! Vychádza ",
+    done: "Hotovo! ",
+    // what to look for in the shop, in centimetres (31 Dec 2026); the label only for things without any
+    lookFoot: function (cm) { return "Hľadajte vnútornú dĺžku (stielku) aspoň " + cm + " cm."; },
+    lookHeight: function (cm) { return "Hľadajte veľkosť pre výšku " + cm + " cm."; },
+    lookHead: function (cm) { return "Hľadajte veľkosť, ktorej rozsah obsahuje obvod " + cm + " cm."; },
+    lookLength: function (size) { return "Hľadajte dĺžku " + size + "."; },
+    lookMondo: function (size, cm) { return "Hľadajte " + size + ", teda " + cm + " cm."; },
+    lookGear: function (size, cm) { return "Hľadajte veľkosť pre výšku " + cm + " cm, zvyčajne je to " + size + "."; },
+    lookHockey: function (size, cm) { return "Hľadajte " + size + ", pri iných značkách vnútornú dĺžku aspoň " + cm + " cm."; },
+    lookLabel: function (size) { return "Vychádza " + size + "."; },
+    upTo: "do ",
+    or: " alebo ",
+    range: " až ",
     doneNone: "Hotovo! Táto vec nemá veľkosti, na čo si dať pozor, nájdete vo výsledku.",
-    doneSide: ". Celý výsledok máte vpravo.",
+    doneSide: " Celý výsledok máte vpravo.",
     offersToo: " Ponuky v tejto veľkosti nájdete pod kalkulačkou.",
     show: "Ukázať výsledok",
     offers: "Pozrieť ponuky",
@@ -3054,6 +3069,22 @@
       if (!el || !form.contains(el)) return "";
       if (el.name === "sex") return "sex";
       return HELPER.tips.hasOwnProperty(el.id) ? el.id : "";
+    }
+    // What to look for in the shop: the centimetres of the result (the same numbers as its instruction). The size label
+    // only where it is itself the length (skis), where makers use it (skates, bikes) or where nothing is in cm (gloves).
+    function lookFor(r, label) {
+      var m = r && r.measure, cm = function (x) { return String(x).replace(".", LANG === "en" ? "." : ","); };
+      if (!m) return HELPER.lookLabel(label);
+      if (m.kind === "head") return HELPER.lookHead(cm(m.value));
+      if (m.kind === "foot") {
+        if (m.leads) return HELPER.lookFoot(cm(m.innerLength));
+        return /^MP /.test(r.primary) ? HELPER.lookMondo(r.primary, r.primary.slice(3)) : HELPER.lookHockey(
+          (r.brands ? "CCM " + r.brands.ccm : "CCM") + HELPER.or + "Bauer " + (r.brands ? r.brands.bauer : r.primary), cm(m.innerLength));
+      }
+      if (m.noOffers) return m.instruction;     // an adult size by the chest or waist
+      var height = m.fitHeight ? HELPER.upTo + cm(m.fitHeight) : cm(m.value) + (m.high > m.value ? HELPER.range + cm(m.high) : "");
+      if (m.leads) return HELPER.lookHeight(height);
+      return / cm$/.test(r.primary) ? HELPER.lookLength(r.primary) : HELPER.lookGear(r.primary, height);
     }
     // --- the steps: birth, sex, the thing, its measurement, (optional ones), the date. A step counts as done once the
     // parent has set it or confirmed it with a button; after each one he asks for the next, without waiting for the
@@ -3155,9 +3186,7 @@
       if (narrow.matches) acts2.push([HELPER.show, function () { result.scrollIntoView({ block: "start", behavior: "smooth" }); }]);
       if (withOffers) acts2.push([HELPER.offers, function () { band.scrollIntoView({ block: "start", behavior: "smooth" }); }]);
       if (!uses().required.length) { speak("done", HELPER.doneNone, "tesi-sa", acts2, "cheer"); return; }
-      // the size to look for ("EU 29"); the big number of the result is the child's own measurement on that day
-      var label = result.querySelector(".m-typical .chip.big") || size;
-      speak("done", HELPER.done + label.textContent.trim() + (narrow.matches ? "." : HELPER.doneSide + (withOffers ? HELPER.offersToo : "")), "tesi-sa", acts2, "cheer");
+      speak("done", HELPER.done + lookFor(lastRec, size.textContent.trim()).replace(/(\d) cm|(YTH|JR|INT|SR|MP|č\.) (?=\d)/g, function (x) { return x.replace(" ", "\u00a0"); }) + (narrow.matches ? "" : HELPER.doneSide + (withOffers ? HELPER.offersToo : "")), "tesi-sa", acts2, "cheer");
     }
     // A field is finished when typing pauses or the parent leaves it: a half-typed date or number asks for nothing yet.
     function finish(id) {
