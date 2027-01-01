@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "imgHosts": [
   "cdn.myshoptet.com",
   "i00.eu",
@@ -17,14 +17,14 @@
   "littleshoes": {
    "name": "LittleShoes.sk",
    "net": "ehub",
-   "products": 2039,
-   "withInsole": 2039
+   "products": 2034,
+   "withInsole": 2034
   },
   "prezuvky": {
    "name": "Prezuvky.sk",
    "net": "dognet",
-   "products": 614,
-   "withInsole": 612
+   "products": 615,
+   "withInsole": 613
   },
   "pidilidi": {
    "name": "Pidilidi.sk",
@@ -184,13 +184,13 @@
     }
    },
    "littleshoes": {
-    "products": 250,
-    "barefoot": 250,
-    "withInsole": 250,
+    "products": 247,
+    "barefoot": 247,
+    "withInsole": 247,
     "gender": {
-     "F": 118,
-     "M": 64,
-     "U": 68
+     "F": 117,
+     "M": 63,
+     "U": 67
     }
    },
    "prezuvky": {
@@ -214,11 +214,11 @@
     }
    },
    "littleshoes": {
-    "products": 221,
-    "barefoot": 221,
-    "withInsole": 221,
+    "products": 220,
+    "barefoot": 220,
+    "withInsole": 220,
     "gender": {
-     "F": 114,
+     "F": 113,
      "M": 66,
      "U": 41
     }
@@ -275,11 +275,11 @@
     }
    },
    "prezuvky": {
-    "products": 171,
+    "products": 172,
     "barefoot": 0,
-    "withInsole": 171,
+    "withInsole": 172,
     "gender": {
-     "U": 171
+     "U": 172
     }
    }
   },
@@ -316,12 +316,12 @@
     }
    },
    "littleshoes": {
-    "products": 380,
-    "barefoot": 380,
-    "withInsole": 380,
+    "products": 379,
+    "barefoot": 379,
+    "withInsole": 379,
     "gender": {
      "F": 186,
-     "M": 113,
+     "M": 112,
      "U": 81
     }
    },
